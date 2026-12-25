@@ -1,43 +1,4 @@
 {
- "mortadella": {
-  "tipo": "gast",
-  "sizes": [
-   [
-    "mortadella-2400.webp",
-    2400,
-    1018
-   ],
-   [
-    "mortadella-1600.webp",
-    1600,
-    679
-   ],
-   [
-    "mortadella-900.webp",
-    900,
-    382
-   ]
-  ],
-  "colore": "#9c836a",
-  "originale": "01_Pizza_mortadella_Von_Hand.png"
- },
- "mortadella-hoch": {
-  "tipo": "gast",
-  "sizes": [
-   [
-    "mortadella-hoch-1000.webp",
-    1000,
-    1304
-   ],
-   [
-    "mortadella-hoch-640.webp",
-    640,
-    835
-   ]
-  ],
-  "colore": "#a18669",
-  "originale": "01_Pizza_mortadella_Von_Hand.png"
- },
  "bruschetta": {
   "tipo": "gast",
   "sizes": [
@@ -126,18 +87,6 @@
   "colore": "#b1a497",
   "originale": "11_Calzone_2.jpg"
  },
- "crocche": {
-  "tipo": "haus",
-  "sizes": [
-   [
-    "crocche-455.webp",
-    455,
-    450
-   ]
-  ],
-  "colore": "#9a7138",
-  "originale": "14_Collage_ristorante_pane_crocche_schnitzel.jpg"
- },
  "pane": {
   "tipo": "haus",
   "sizes": [
@@ -205,28 +154,6 @@
   ],
   "colore": "#a99e91",
   "originale": "17_Pizza_fritta_tagliata.jpg"
- },
- "panuozzo": {
-  "tipo": "gast",
-  "sizes": [
-   [
-    "panuozzo-1500.webp",
-    1500,
-    1344
-   ],
-   [
-    "panuozzo-1000.webp",
-    1000,
-    896
-   ],
-   [
-    "panuozzo-600.webp",
-    600,
-    538
-   ]
-  ],
-  "colore": "#989390",
-  "originale": "18_Panuozzo_pistacchio_mortadella.jpg"
  },
  "tartufo": {
   "tipo": "gast",
@@ -489,23 +416,6 @@
   "colore": "#8e5b44",
   "originale": "n05-antipasto-chef.jpg"
  },
- "genovese": {
-  "tipo": "haus",
-  "sizes": [
-   [
-    "genovese-725.webp",
-    725,
-    558
-   ],
-   [
-    "genovese-480.webp",
-    480,
-    369
-   ]
-  ],
-  "colore": "#937b5d",
-  "originale": "n06-genovese.jpg"
- },
  "tonno": {
   "tipo": "haus",
   "sizes": [
@@ -545,28 +455,6 @@
   "colore": "#895f41",
   "originale": "n08-lasagne.jpg"
  },
- "friarielli": {
-  "tipo": "haus",
-  "sizes": [
-   [
-    "friarielli-1160.webp",
-    1160,
-    850
-   ],
-   [
-    "friarielli-800.webp",
-    800,
-    586
-   ],
-   [
-    "friarielli-480.webp",
-    480,
-    352
-   ]
-  ],
-  "colore": "#735a3b",
-  "originale": "n09-friarielli.jpg"
- },
  "bolognese": {
   "tipo": "haus",
   "sizes": [
@@ -600,5 +488,204 @@
   ],
   "colore": "#9f7e5f",
   "originale": "n11-frutti-mare.jpg"
+ },
+ "calamari": {
+  "tipo": "symbol",
+  "sizes": [
+   [
+    "calamari-447.webp",
+    447,
+    447
+   ]
+  ],
+  "colore": "#b07f54",
+  "originale": "07_Zuppa_calamari_1.png"
+ },
+ "panuozzo-primavera": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "panuozzo-primavera-1080.webp",
+    1080,
+    1070
+   ],
+   [
+    "panuozzo-primavera-640.webp",
+    640,
+    634
+   ]
+  ],
+  "colore": "#bf805e",
+  "originale": "fotogramma-04_Panuozzi.png"
+ },
+ "napoli": {
+  "tipo": "symbol",
+  "sizes": [
+   [
+    "napoli-1200.webp",
+    1200,
+    960
+   ],
+   [
+    "napoli-640.webp",
+    640,
+    512
+   ]
+  ],
+  "colore": "#a08f82",
+  "originale": "s-napoli.jpg"
+ },
+ "capricciosa": {
+  "tipo": "symbol",
+  "sizes": [
+   [
+    "capricciosa-1070.webp",
+    1070,
+    950
+   ],
+   [
+    "capricciosa-640.webp",
+    640,
+    568
+   ]
+  ],
+  "colore": "#ae8c71",
+  "originale": "s-capricciosa.jpg"
+ },
+ "quattro-formaggi": {
+  "tipo": "symbol",
+  "sizes": [
+   [
+    "quattro-formaggi-900.webp",
+    900,
+    550
+   ],
+   [
+    "quattro-formaggi-600.webp",
+    600,
+    367
+   ]
+  ],
+  "colore": "#a58954",
+  "originale": "s-quattro-formaggi.jpg"
+ },
+ "pizza-tonno": {
+  "tipo": "symbol",
+  "sizes": [
+   [
+    "pizza-tonno-800.webp",
+    800,
+    560
+   ],
+   [
+    "pizza-tonno-560.webp",
+    560,
+    392
+   ]
+  ],
+  "colore": "#987130",
+  "originale": "s-pizza-tonno.jpg"
+ },
+ "diavola": {
+  "tipo": "symbol",
+  "sizes": [
+   [
+    "diavola-770.webp",
+    770,
+    623
+   ],
+   [
+    "diavola-560.webp",
+    560,
+    453
+   ]
+  ],
+  "colore": "#8c694c",
+  "originale": "s-diavola.jpg"
+ },
+ "vegetaria": {
+  "tipo": "symbol",
+  "sizes": [
+   [
+    "vegetaria-900.webp",
+    900,
+    643
+   ],
+   [
+    "vegetaria-600.webp",
+    600,
+    429
+   ]
+  ],
+  "colore": "#b57144",
+  "originale": "s-vegetaria.jpg"
+ },
+ "melanzane": {
+  "tipo": "symbol",
+  "sizes": [
+   [
+    "melanzane-1180.webp",
+    1180,
+    770
+   ],
+   [
+    "melanzane-640.webp",
+    640,
+    418
+   ]
+  ],
+  "colore": "#976e4f",
+  "originale": "s-melanzane.jpg"
+ },
+ "salmone": {
+  "tipo": "symbol",
+  "sizes": [
+   [
+    "salmone-1150.webp",
+    1150,
+    713
+   ],
+   [
+    "salmone-640.webp",
+    640,
+    397
+   ]
+  ],
+  "colore": "#9a765a",
+  "originale": "s-salmone.jpg"
+ },
+ "salsiccia": {
+  "tipo": "symbol",
+  "sizes": [
+   [
+    "salsiccia-1200.webp",
+    1200,
+    860
+   ],
+   [
+    "salsiccia-640.webp",
+    640,
+    459
+   ]
+  ],
+  "colore": "#9e8669",
+  "originale": "s-salsiccia.jpg"
+ },
+ "salami": {
+  "tipo": "symbol",
+  "sizes": [
+   [
+    "salami-930.webp",
+    930,
+    678
+   ],
+   [
+    "salami-600.webp",
+    600,
+    437
+   ]
+  ],
+  "colore": "#956348",
+  "originale": "s-salami.jpg"
  }
 }

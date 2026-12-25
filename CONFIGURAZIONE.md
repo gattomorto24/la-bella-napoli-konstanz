@@ -32,7 +32,11 @@ d("margherita", "pizza", "Margherita", 10, "Tomatensauce, Mozzarella, Basilikum"
 
 Decimali con il punto: `13.5`. Con `null` appare "Preis auf Anfrage" e il piatto non si può ordinare.
 
-Quattro piatti sono senza prezzo perché compaiono solo nei volantini: Antipasto dello Chef, Friarielli e Salsiccia, Penne alla Bolognese, Fritto di Mare. Quando il prezzo è noto, sostituire `null` con il numero e, alla fine della riga, `promo` con `haus`.
+Quattro piatti sono senza prezzo perché non sono nella carta stampata: Antipasto dello Chef, Penne alla Bolognese, Zuppa di Calamari, Fritto di Mare. Quando il prezzo è noto, sostituire `null` con il numero e, alla fine della riga, `promo` con `haus`.
+
+## Foto illustrative
+
+Dieci pizze e la zuppa di calamari usano foto che non sono del locale, segnalate nel sito come "Symbolfoto". Autori e licenze delle pizze sono in `source/crediti.json` e compaiono in "Bildnachweise". Quando arriva la foto vera, sostituire l'immagine e, nella riga del piatto, togliere `sym`.
 
 ## Allergeni e additivi
 

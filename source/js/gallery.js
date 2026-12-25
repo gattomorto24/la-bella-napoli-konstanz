@@ -6,7 +6,7 @@
     set = []; $$('#mas li').forEach(function (li, i) { var on = g === 'all' || li.getAttribute('data-g') === g; li.hidden = !on; if (on) set.push(i); }); $('#mas').classList.toggle('few', g !== 'all');
   }); });
   function show(dir) {
-    var g = G[cur], im = IMG[g[0]], ty = { landschaft: 'landscape', haus: 'house', gast: 'guest' }[im.tipo], cr = { vesuv: 'PaestumPaestum, CC BY 4.0', see: 'Alexander Reuss, CC BY 3.0' }[g[0]];
+    var g = G[cur], im = IMG[g[0]], ty = { landschaft: 'landscape', haus: 'house', gast: 'guest', symbol: 'symbol' }[im.tipo], cr = { vesuv: 'PaestumPaestum, CC BY 4.0', see: 'Alexander Reuss, CC BY 3.0' }[g[0]];
     box.innerHTML = R.img(IMG, g[0], '94vw', L.t(g[1]), { big: 1 }).replace('loading="lazy"', '') + '<figcaption aria-live="polite"><b>' + R.esc(L.t(g[1])) + '</b><span>' + R.esc(L.t('photo.' + ty)) + (cr ? ' · ' + cr : '') + '</span><i>' + (set.indexOf(cur) + 1) + ' / ' + set.length + '</i></figcaption>';
     box.className = dir ? (dir > 0 ? 'from-r' : 'from-l') : '';
   }

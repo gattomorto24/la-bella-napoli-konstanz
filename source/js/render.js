@@ -42,7 +42,7 @@
     if (!list.length) return { n: 0, html: '<div class="empty"><p class="empty__t">' + e(t['menu.none']) + '</p><p>' + e(t['menu.none.hint']) + '</p><button class="btn line" type="button" data-reset>' + e(t['menu.reset']) + '</button></div>' };
     if (st.view === 'photos') return {
       n: list.length, html: '<ul class="pics">' + list.map(function (d, i) {
-        return '<li class="pic p' + (i % 7) + '"><button type="button" class="pic__b" data-dish="' + d.id + '" aria-label="' + e(R.fmt(t['menu.details'], { x: R.label(M, d, lang) })) + '"><span class="pic__f">' + R.img(IMG, d.image, '(min-width:1000px) 40vw, 92vw', '') + '</span><span class="pic__n">' + e(d.name[lang]) + '</span></button><div class="pic__m">' + price(d) + add(d) + '</div></li>';
+        return '<li class="pic p' + (i % 7) + '"><button type="button" class="pic__b" data-dish="' + d.id + '" aria-label="' + e(R.fmt(t['menu.details'], { x: R.label(M, d, lang) + (d.imageType === 'symbol' ? ' ' + t['photo.symbol'] : '') })) + '"><span class="pic__f">' + R.img(IMG, d.image, '(min-width:1000px) 40vw, 92vw', '') + '</span><span class="pic__n">' + e(d.name[lang]) + (d.imageType === 'symbol' ? ' <small>' + e(t['photo.symbol']) + '</small>' : '') + '</span></button><div class="pic__m">' + price(d) + add(d) + '</div></li>';
       }).join('') + '</ul>'
     };
     var html = M.categories.filter(function (c) { return c.active && list.some(function (d) { return d.category === c.id; }); }).map(function (c) {

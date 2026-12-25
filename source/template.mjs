@@ -1,15 +1,15 @@
 import { vesuvio, acqua } from './scene.mjs';
 export const GALLERY = [
-  ['mortadella', 'gal.mortadella', 'food', 'w'], ['bruschetta', 'gal.bruschetta', 'food', 't'], ['suppe', 'gal.suppe', 'food', 't'],
-  ['frutti-mare', 'gal.frutti', 'food', 's'], ['panuozzo-karte', 'gal.karte', 'place', 't'], ['margherita', 'gal.margherita', 'food', 'w'], ['genovese', 'gal.genovese', 'food', 's'],
-  ['friarielli', 'gal.friarielli', 'food', 'w'], ['tartufo', 'gal.tartufo', 'food', 't'], ['fassade', 'terrace.fassade', 'place', 't'],
-  ['panuozzo', 'gal.panuozzo', 'food', 'b'], ['fritto-mare', 'gal.mare', 'food', 's'], ['calzone', 'gal.calzone', 'food', 't'], ['funghi', 'gal.funghi', 'food', 't'], ['lasagne', 'gal.lasagna', 'food', 's'],
+  ['margherita', 'gal.margherita', 'food', 'w'], ['bruschetta', 'gal.bruschetta', 'food', 't'], ['suppe', 'gal.suppe', 'food', 't'],
+  ['frutti-mare', 'gal.frutti', 'food', 's'], ['panuozzo-karte', 'gal.karte', 'place', 't'], ['panuozzo-primavera', 'gal.panuozzo', 'food', 'w'], ['calamari', 'gal.calamari', 'food', 't'],
+  ['tartufo', 'gal.tartufo', 'food', 't'], ['fassade', 'terrace.fassade', 'place', 't'],
+  ['fritto-mare', 'gal.mare', 'food', 's'], ['calzone', 'gal.calzone', 'food', 't'], ['funghi', 'gal.funghi', 'food', 't'], ['lasagne', 'gal.lasagna', 'food', 's'],
   ['antipasto-chef', 'gal.chef', 'food', 'w'], ['vesuv', 'about.naples', 'land', 'w'],
-  ['tonno', 'gal.tonno', 'food', 's'], ['prosciutto', 'gal.prosciutto', 'food', 't'], ['pizza-fritta-innen', 'gal.innen', 'food', 't'], ['pollo', 'gal.pollo', 'food', 's'], ['tiramisu', 'gal.tiramisu', 'food', 's'], ['bolognese', 'gal.bolognese', 'food', 's'],
+  ['tonno', 'gal.tonno', 'food', 's'], ['prosciutto', 'gal.prosciutto', 'food', 't'], ['pizza-fritta-innen', 'gal.innen', 'food', 't'], ['pollo', 'gal.pollo', 'food', 't'], ['tiramisu', 'gal.tiramisu', 'food', 's'], ['bolognese', 'gal.bolognese', 'food', 's'],
   ['see', 'about.lake', 'land', 'w'], ['pane', 'gal.pane', 'place', 't'], ['pizza-fritta', 'gal.fritta', 'food', 't']];
-export function page({ lang, t, C, M, IMG, R, head, scripts, logo }) {
+export function page({ lang, t, C, M, IMG, CR, R, head, scripts, logo }) {
   const e = R.esc, k = key => `data-i18n="${key}">${e(t[key])}`, ic = R.icon, tel = 'tel:' + C.contact.phone;
-  const cap = (id, key) => `<figcaption><span ${k(key)}</span> <small ${k('photo.' + (IMG[id].tipo === 'landschaft' ? 'landscape' : IMG[id].tipo === 'haus' ? 'house' : 'guest'))}</small></figcaption>`;
+  const cap = (id, key) => `<figcaption><span ${k(key)}</span> <small ${k('photo.' + (IMG[id].tipo === 'landschaft' ? 'landscape' : IMG[id].tipo === 'haus' ? 'house' : IMG[id].tipo === 'symbol' ? 'symbol' : 'guest'))}</small></figcaption>`;
   const dish = id => M.dishes.find(d => d.id === id), eur = id => `<span class="pr" data-price="${id}">${R.price(dish(id).price, lang)}</span>`;
   const nav = [['#top', 'nav.home'], ['#menu', 'nav.menu'], ['#about', 'nav.about'], ['#gallery', 'nav.gallery'], ['#contact', 'nav.contact']];
   const x = `<button class="x" type="button" data-close data-i18n-label="close" aria-label="${e(t.close)}">${ic('x')}</button>`;
@@ -63,7 +63,7 @@ ${C.demo ? `<aside class="demo" data-i18n-label="demo.label" aria-label="${e(t['
 </section>
 
 <section class="crust" aria-labelledby="crust-h">
-  <div class="crust__m">${R.img(IMG, 'mortadella', '100vw', t['crust.alt'], { i18n: 'crust.alt', big: 1 })}</div>
+  <div class="crust__m">${R.img(IMG, 'margherita', '100vw', t['crust.alt'], { i18n: 'crust.alt', big: 1 })}</div>
   <div class="wrap crust__c"><h2 id="crust-h" ${k('crust.title')}</h2><p ${k('crust.text')}</p><small ${k('photo.guest')}</small></div>
 </section>
 
@@ -76,12 +76,12 @@ ${C.demo ? `<aside class="demo" data-i18n-label="demo.label" aria-label="${e(t['
       <div class="s-main__t"><h3>Pizza Fritta</h3><p ${k('spec.fritta')}</p>${eur('pizza-fritta')}</div>
     </article>
     <div class="s-two">
-      <article class="s-a"><figure class="rv">${R.img(IMG, 'panuozzo', '(min-width:900px) 46vw, 92vw', t['gal.panuozzo'], { i18n: 'gal.panuozzo' })}</figure><div><h3>Panuozzo Mortadella Pistacchio</h3><p ${k('spec.panuozzo')}</p>${eur('panuozzo-mortadella-pistacchio')}</div></article>
-      <article class="s-b"><div><h3>Fritto Misto</h3><p ${k('spec.fritto')}</p>${eur('fritto-misto')}</div><figure class="rv">${R.img(IMG, 'crocche', '(min-width:900px) 26vw, 70vw', '')}</figure></article>
+      <article class="s-a"><figure class="rv">${R.img(IMG, 'panuozzo-primavera', '(min-width:900px) 46vw, 92vw', t['gal.panuozzo'], { i18n: 'gal.panuozzo' })}</figure><div><h3>Panuozzo Primavera</h3><p ${k('spec.panuozzo')}</p>${eur('panuozzo-primavera')}</div></article>
+      <article class="s-b"><div><h3>Calzone</h3><p ${k('spec.calzone')}</p>${eur('calzone')}</div><figure class="rv">${R.img(IMG, 'calzone', '(min-width:900px) 26vw, 70vw', t['gal.calzone'], { i18n: 'gal.calzone' })}</figure></article>
       <article class="s-b s-c"><div><p class="new" ${k('spec.new')}</p><h3>Fritto di Mare</h3><p ${k('spec.mare')}</p></div><figure class="rv">${R.img(IMG, 'fritto-mare', '(min-width:900px) 26vw, 92vw', t['gal.mare'], { i18n: 'gal.mare' })}</figure></article>
     </div>
   </div>
-  <div class="tale"><figure class="tale__f">${R.img(IMG, 'genovese', '(min-width:900px) 46vw, 100vw', t['gal.genovese'], { i18n: 'gal.genovese' })}</figure><div class="wrap"><p class="tale__p" ${k('spec.genovese.pre')}</p><h3>Genovese Napoletana</h3><p ${k('spec.genovese')}</p>${eur('genovese')}<a class="btn line-l" href="#menu"><span ${k('spec.cta')}</span>${ic('arrow')}</a></div></div>
+  <div class="tale"><figure class="tale__f">${R.img(IMG, 'frutti-mare', '(min-width:900px) 46vw, 100vw', t['gal.frutti'], { i18n: 'gal.frutti' })}</figure><div class="wrap"><p class="tale__p" ${k('spec.pasta.pre')}</p><h3>Spaghetti Frutti di Mare</h3><p ${k('spec.pasta')}</p>${eur('frutti-di-mare')}<a class="btn line-l" href="#menu"><span ${k('spec.cta')}</span>${ic('arrow')}</a></div></div>
 </section>
 
 <section class="menu" id="menu" aria-labelledby="menu-h">
@@ -141,7 +141,7 @@ ${C.terrace.enabled ? `<section class="terr" aria-labelledby="terr-h"><div class
 
 <section class="con" id="contact" aria-labelledby="con-h"><div class="wrap con__g">
   <div class="con__t"><p class="kick" ${k('con.kicker')}</p><h2 id="con-h" ${k('con.title')}</h2>
-    <address><strong>${e(C.contact.name)}</strong><br>${e(C.contact.street)}<br>${C.contact.postalCode} ${e(C.contact.city)}-${e(C.contact.district)}<br><a class="big" href="${tel}">${C.contact.phoneDisplay}</a>${C.contact.email ? `<br><a class="mail" href="mailto:${e(C.contact.email)}">${e(C.contact.email)}</a>` : ''}</address>
+    <address><strong>${e(C.contact.name)}</strong><br>${e(C.contact.street)}<br>${C.contact.postalCode} ${e(C.contact.city)}-${e(C.contact.district)}<br><a class="big" href="${tel}">${C.contact.phoneDisplay}</a>${C.contact.mobile ? `<br><a class="mob" href="tel:${C.contact.mobile}"><span ${k('con.mobile')}</span> ${C.contact.mobileDisplay}</a>` : ''}${C.contact.email ? `<br><a class="mail" href="mailto:${e(C.contact.email)}">${e(C.contact.email)}</a>` : ''}</address>
     <div class="cta"><a class="btn red" href="${e(C.contact.mapsUrl)}" target="_blank" rel="noopener noreferrer"><span ${k('con.route')}</span>${ic('ext')}</a><a class="btn line" href="${tel}">${ic('phone')}<span ${k('con.call')}</span></a><a class="btn line" href="#table" ${k('nav.table')}</a></div></div>
   <div class="con__h"><h3 ${k('con.hours')}</h3><table><caption class="vh" ${k('con.hours')}</caption><tbody id="hours">${R.hours(C, lang, t, null)}</tbody></table><div id="exceptions"></div><p class="hint" ${k('con.hoursnote')}</p></div>
 </div></section>
@@ -151,7 +151,7 @@ ${C.terrace.enabled ? `<section class="terr" aria-labelledby="terr-h"><div class
   <div class="ft__l">${logo('principale-chiaro')}</div>
   <p class="ft__s" ${k('foot.slogan')}</p>
   <nav data-i18n-label="foot.nav" aria-label="${e(t['foot.nav'])}">${nav.map(([h, key]) => `<a href="${h}" ${k(key)}</a>`).join('')}</nav>
-  <div class="ft__c">${e(C.contact.street)}, ${C.contact.postalCode} ${e(C.contact.city)}<br><a href="${tel}">${C.contact.phoneDisplay}</a>${C.contact.email ? `<br><a href="mailto:${e(C.contact.email)}">${e(C.contact.email)}</a>` : ''}</div>
+  <div class="ft__c">${e(C.contact.street)}, ${C.contact.postalCode} ${e(C.contact.city)}<br><a href="${tel}">${C.contact.phoneDisplay}</a>${C.contact.mobile ? `<br><a class="mob" href="tel:${C.contact.mobile}"><span ${k('con.mobile')}</span> ${C.contact.mobileDisplay}</a>` : ''}${C.contact.email ? `<br><a href="mailto:${e(C.contact.email)}">${e(C.contact.email)}</a>` : ''}</div>
   <div class="ft__x">${[['d-imprint', 'foot.imprint'], ['d-privacy', 'foot.privacy'], ['d-allergens', 'menu.legend'], ['d-credits', 'foot.credits']].map(([d, key]) => `<button type="button" data-open="${d}" ${k(key)}</button>`).join('')}</div>
   <p class="ft__d" ${k('foot.demo')}</p>
 </div></footer>
@@ -168,7 +168,7 @@ ${C.takeaway.enabled ? `<dialog class="dlg side" id="d-take" aria-labelledby="ta
 <dialog class="dlg text" id="d-imprint" aria-labelledby="imp-h"><div class="dlg__in">${x}<h2 id="imp-h" ${k('foot.imprint')}</h2><p class="draft" ${k('leg.draft')}</p><h3 ${k('leg.imp.h1')}</h3><dl>${['name', 'rep'].map(f => `<dt ${k('leg.imp.' + f)}</dt><dd class="todo" ${k('leg.todo')}</dd>`).join('')}<dt ${k('con.address')}</dt><dd>${e(C.contact.legalName || C.contact.name)}, ${e(C.contact.street)}, ${C.contact.postalCode} ${e(C.contact.city)}</dd><dt ${k('con.phone')}</dt><dd>${C.contact.phoneDisplay}</dd>${C.contact.email ? `<dt ${k('leg.imp.mail')}</dt><dd>${e(C.contact.email)}</dd>` : ''}${[...(C.contact.email ? [] : ['mail']), 'vat', 'reg', 'auth'].map(f => `<dt ${k('leg.imp.' + f)}</dt><dd class="todo" ${k('leg.todo')}</dd>`).join('')}</dl></div></dialog>
 <dialog class="dlg text" id="d-privacy" aria-labelledby="pri-h"><div class="dlg__in">${x}<h2 id="pri-h" ${k('foot.privacy')}</h2><p class="draft" ${k('leg.draft')}</p><h3 ${k('leg.pri.h1')}</h3><p ${k('leg.pri.p1')}</p><p ${k('leg.pri.p2')}</p><h3 ${k('leg.pri.h2')}</h3><p ${k('leg.pri.p3')}</p><h3 ${k('leg.pri.h3')}</h3><p ${k('leg.pri.p4')}</p></div></dialog>
 <dialog class="dlg text" id="d-allergens" aria-labelledby="all-h"><div class="dlg__in">${x}<h2 id="all-h" ${k('menu.legend')}</h2><p class="draft" ${k('menu.allergy')}</p><p ${k('leg.all.p')}</p><ol class="alg" id="alg">${t._allergens.map(a => `<li>${e(a)}</li>`).join('')}</ol><p ${k('leg.all.cross')}</p><h3 ${k('leg.add.h')}</h3><p ${k('leg.add.p')}</p><ul class="alg" id="adt">${t._additives.map(a => `<li>${e(a)}</li>`).join('')}</ul></div></dialog>
-<dialog class="dlg text" id="d-credits" aria-labelledby="cre-h"><div class="dlg__in">${x}<h2 id="cre-h" ${k('foot.credits')}</h2><p ${k('leg.cred.p')}</p><dl><dt ${k('about.naples')}</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Boat_and_Mount_Vesuvius_in_the_gulf_of_Naples.jpg" target="_blank" rel="noopener noreferrer">Boat and Mount Vesuvius in the gulf of Naples</a>, PaestumPaestum, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, <span ${k('leg.cred.changed')}</span></dd><dt ${k('about.lake')}</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Swiss_Alps_remote_view_from_%C3%9Cberlingen.jpg" target="_blank" rel="noopener noreferrer">Swiss Alps remote view from Überlingen</a>, Alexander Reuss, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, <span ${k('leg.cred.changed')}</span></dd><dt ${k('leg.cred.fonts')}</dt><dd>Bodoni Moda, Hanken Grotesk, SIL Open Font License 1.1</dd></dl></div></dialog>
+<dialog class="dlg text" id="d-credits" aria-labelledby="cre-h"><div class="dlg__in">${x}<h2 id="cre-h" ${k('foot.credits')}</h2><p ${k('leg.cred.p')}</p><dl><dt ${k('about.naples')}</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Boat_and_Mount_Vesuvius_in_the_gulf_of_Naples.jpg" target="_blank" rel="noopener noreferrer">Boat and Mount Vesuvius in the gulf of Naples</a>, PaestumPaestum, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, <span ${k('leg.cred.changed')}</span></dd><dt ${k('about.lake')}</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Swiss_Alps_remote_view_from_%C3%9Cberlingen.jpg" target="_blank" rel="noopener noreferrer">Swiss Alps remote view from Überlingen</a>, Alexander Reuss, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, <span ${k('leg.cred.changed')}</span></dd>${Object.entries(CR).map(([id, c]) => `<dt>${e(M.dishes.find(d => d.image === id).name[lang])} (<span ${k('photo.symbol')}</span>)</dt><dd><a href="${e(c.pagina)}" target="_blank" rel="noopener noreferrer">${e(c.titolo)}</a>, ${e(c.autore)}, <a href="${e(c.lurl)}" target="_blank" rel="noopener noreferrer">${e(c.licenza)}</a>, <span ${k('leg.cred.changed')}</span></dd>`).join('')}<dt ${k('leg.cred.fonts')}</dt><dd>Bodoni Moda, Hanken Grotesk, SIL Open Font License 1.1</dd></dl></div></dialog>
 ${scripts}
 </body>
 </html>`;

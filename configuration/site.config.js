@@ -20,6 +20,8 @@ window.LBN_CONFIG = {
     country: "DE",
     phoneDisplay: "+49 7533 2599",
     phone: "+4975332599",
+    mobileDisplay: "+49 175 1549682",   // secondo contatto; null per nasconderlo
+    mobile: "+491751549682",
     legalName: "Ristorante Pizzeria La Bella Napoli",
     email: "labellanapoli2026@gmail.com",   // dal biglietto del locale
     mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Moosweg%2015%2C%2078465%20Konstanz"

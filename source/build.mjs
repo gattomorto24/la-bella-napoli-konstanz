@@ -5,7 +5,7 @@ import { dict, LANGS } from './i18n.mjs'; import { page, GALLERY } from './templ
 const S = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(S, '..'), rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 const pi = process.argv.indexOf('--prod'), PROD = pi > 0, OUT = PROD ? path.resolve(process.argv[pi + 1]) : ROOT;
 const w = {}; w.window = w; vm.createContext(w); w.Intl = Intl; for (const f of ['configuration/site.config.js', 'configuration/menu.js', 'source/js/render.js']) vm.runInContext(rd(f), w);
-const C = w.LBN_CONFIG, M = w.LBN_MENU, R = w.LBN_R, IMG = JSON.parse(rd('source/immagini.json')), D = Object.fromEntries(LANGS.map(l => [l, dict(l)]));
+const C = w.LBN_CONFIG, M = w.LBN_MENU, R = w.LBN_R, IMG = JSON.parse(rd('source/immagini.json')), CR = JSON.parse(rd('source/crediti.json')), D = Object.fromEntries(LANGS.map(l => [l, dict(l)]));
 const logoN = {}; const logo = v => { let s = rd(`assets/logos/logo-${v}.svg`.replace('logo-sigillo', 'sigillo')); return s.replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true" focusable="false"'); };
 const enc = s => 'data:image/svg+xml,' + encodeURIComponent(s).replace(/'/g, '%27').replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%3A/g, ':').replace(/%2F/g, '/').replace(/%22/g, "'");
 const css = fs.readdirSync(path.join(S, 'css')).sort().map(f => rd('source/css/' + f)).join('\n').replace('/*TILE-LIGHT*/', `url("${enc(maiolica('#102D46', '#B49A65'))}")`).replace('/*TILE-DARK*/', `url("${enc(maiolica('#F5EFE2', '#B49A65'))}")`)
@@ -37,7 +37,7 @@ ${o.css}
 <script type="application/ld+json">${ld(l)}</script>
 <script>${BOOT}</script>`; }
 const BOOT = `document.documentElement.className='js'`;
-function html(l, o) { R.base = o.base + 'assets/images/'; R.inline = o.inline || null; return page({ lang: l, t: D[l], C, M, IMG, R, logo, head: head(l, o), scripts: o.scripts }); }
+function html(l, o) { R.base = o.base + 'assets/images/'; R.inline = o.inline || null; return page({ lang: l, t: D[l], C, M, IMG, CR, R, logo, head: head(l, o), scripts: o.scripts }); }
 const wr = (f, s) => { f = path.join(OUT, f); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 wr('assets/css/style.css', css); wr('assets/js/app.js', js);
 const linked = b => ({ base: b, scriptSrc: `'self' file: ${sha(BOOT)}`, styleSrc: `'self' 'unsafe-inline' file:`, imgSrc: `'self' data: file:`, fontSrc: `'self' file:`,
@@ -54,7 +54,7 @@ if (PROD) {
   const DL = C.defaultLanguage, o = linked(''); const inl = o.scripts.match(/<script>(.*?)<\/script>/)[1]; o.scriptSrc += ' ' + sha(inl); wr('index.html', html(DL, o));
   // standalone: tutto in un file, una sola misura per immagine
   const b64 = (f, m) => `data:${m};base64,` + fs.readFileSync(path.join(ROOT, f)).toString('base64'), inline = {}, use = {};
-  for (const [k, v] of Object.entries(IMG)) { const s = v.sizes, pick = k === 'disco' ? s[1] || s[0] : k === 'mortadella' ? s[1] : s.find(x => x[1] <= 1000) || s[0]; const u = b64('assets/images/' + pick[0], 'image/webp'); use[k] = u; }
+  for (const [k, v] of Object.entries(IMG)) { const s = v.sizes, pick = k === 'disco' ? s[1] || s[0] : k === 'margherita' ? s[1] : s.find(x => x[1] <= 1000) || s[0]; const u = b64('assets/images/' + pick[0], 'image/webp'); use[k] = u; }
   const cssI = css.replace(/url\("?\.\.\/fonts\/([^")]+)"?\)/g, (_, f) => `url(${b64('assets/fonts/' + f, 'font/woff2')})`);
   const map = `window.LBN_INLINE=${JSON.stringify(use)};`, all = map + '\n' + rd('configuration/site.config.js') + '\n' + rd('configuration/menu.js') + '\n' + js;
   // nell'HTML le immagini restano segnaposto (data-img) e vengono assegnate dallo script, così ogni file compare una volta sola
