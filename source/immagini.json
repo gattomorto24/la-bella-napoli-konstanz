@@ -1,0 +1,419 @@
+{
+ "mortadella": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "mortadella-2400.webp",
+    2400,
+    1018
+   ],
+   [
+    "mortadella-1600.webp",
+    1600,
+    679
+   ],
+   [
+    "mortadella-900.webp",
+    900,
+    382
+   ]
+  ],
+  "colore": "#9c836a",
+  "originale": "01_Pizza_mortadella_Von_Hand.png"
+ },
+ "mortadella-hoch": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "mortadella-hoch-1000.webp",
+    1000,
+    1304
+   ],
+   [
+    "mortadella-hoch-640.webp",
+    640,
+    835
+   ]
+  ],
+  "colore": "#a18669",
+  "originale": "01_Pizza_mortadella_Von_Hand.png"
+ },
+ "bruschetta": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "bruschetta-1400.webp",
+    1400,
+    1548
+   ],
+   [
+    "bruschetta-900.webp",
+    900,
+    995
+   ],
+   [
+    "bruschetta-560.webp",
+    560,
+    619
+   ]
+  ],
+  "colore": "#725347",
+  "originale": "02_Bruschetta.png"
+ },
+ "antipasto": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "antipasto-1800.webp",
+    1800,
+    550
+   ],
+   [
+    "antipasto-1100.webp",
+    1100,
+    336
+   ],
+   [
+    "antipasto-640.webp",
+    640,
+    195
+   ]
+  ],
+  "colore": "#c4926f",
+  "originale": "03_Antipasto_misto_tagliere.png"
+ },
+ "pollo": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "pollo-1400.webp",
+    1400,
+    1150
+   ],
+   [
+    "pollo-900.webp",
+    900,
+    739
+   ],
+   [
+    "pollo-560.webp",
+    560,
+    460
+   ]
+  ],
+  "colore": "#ab9a82",
+  "originale": "04_Pollo_grigliato_insalata.png"
+ },
+ "calzone": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "calzone-1300.webp",
+    1300,
+    1515
+   ],
+   [
+    "calzone-900.webp",
+    900,
+    1049
+   ],
+   [
+    "calzone-560.webp",
+    560,
+    653
+   ]
+  ],
+  "colore": "#b1a497",
+  "originale": "11_Calzone_2.jpg"
+ },
+ "crocche": {
+  "tipo": "haus",
+  "sizes": [
+   [
+    "crocche-455.webp",
+    455,
+    450
+   ]
+  ],
+  "colore": "#9a7138",
+  "originale": "14_Collage_ristorante_pane_crocche_schnitzel.jpg"
+ },
+ "pane": {
+  "tipo": "haus",
+  "sizes": [
+   [
+    "pane-440.webp",
+    440,
+    540
+   ]
+  ],
+  "colore": "#bfa67f",
+  "originale": "14_Collage_ristorante_pane_crocche_schnitzel.jpg"
+ },
+ "pizza-fritta": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "pizza-fritta-990.webp",
+    990,
+    720
+   ],
+   [
+    "pizza-fritta-600.webp",
+    600,
+    436
+   ]
+  ],
+  "colore": "#a07e5d",
+  "originale": "fotogramma-03_Pizza_fritta.png"
+ },
+ "pizza-fritta-ganz": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "pizza-fritta-ganz-1000.webp",
+    1000,
+    1167
+   ],
+   [
+    "pizza-fritta-ganz-640.webp",
+    640,
+    747
+   ]
+  ],
+  "colore": "#ac8e73",
+  "originale": "16_Pizza_fritta_1.jpg"
+ },
+ "pizza-fritta-innen": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "pizza-fritta-innen-1200.webp",
+    1200,
+    1267
+   ],
+   [
+    "pizza-fritta-innen-800.webp",
+    800,
+    844
+   ],
+   [
+    "pizza-fritta-innen-480.webp",
+    480,
+    507
+   ]
+  ],
+  "colore": "#a99e91",
+  "originale": "17_Pizza_fritta_tagliata.jpg"
+ },
+ "panuozzo": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "panuozzo-1500.webp",
+    1500,
+    1344
+   ],
+   [
+    "panuozzo-1000.webp",
+    1000,
+    896
+   ],
+   [
+    "panuozzo-600.webp",
+    600,
+    538
+   ]
+  ],
+  "colore": "#989390",
+  "originale": "18_Panuozzo_pistacchio_mortadella.jpg"
+ },
+ "tartufo": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "tartufo-1300.webp",
+    1300,
+    1413
+   ],
+   [
+    "tartufo-900.webp",
+    900,
+    978
+   ],
+   [
+    "tartufo-560.webp",
+    560,
+    609
+   ]
+  ],
+  "colore": "#aca4a1",
+  "originale": "19_Tartufo_dolce.png"
+ },
+ "margherita": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "margherita-1800.webp",
+    1800,
+    836
+   ],
+   [
+    "margherita-1100.webp",
+    1100,
+    511
+   ],
+   [
+    "margherita-640.webp",
+    640,
+    297
+   ]
+  ],
+  "colore": "#d49d6a",
+  "originale": "20_Margherita_con_antipasto.jpg"
+ },
+ "funghi": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "funghi-1500.webp",
+    1500,
+    1636
+   ],
+   [
+    "funghi-1000.webp",
+    1000,
+    1091
+   ],
+   [
+    "funghi-600.webp",
+    600,
+    655
+   ]
+  ],
+  "colore": "#b57644",
+  "originale": "22_Pizza_prosciutto_funghi_2.jpg"
+ },
+ "tiramisu": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "tiramisu-1300.webp",
+    1300,
+    1093
+   ],
+   [
+    "tiramisu-900.webp",
+    900,
+    757
+   ],
+   [
+    "tiramisu-560.webp",
+    560,
+    471
+   ]
+  ],
+  "colore": "#a27e77",
+  "originale": "23_Tiramisu_con_vino.jpg"
+ },
+ "prosciutto": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "prosciutto-720.webp",
+    720,
+    960
+   ],
+   [
+    "prosciutto-480.webp",
+    480,
+    640
+   ]
+  ],
+  "colore": "#7f5a44",
+  "originale": "fotogramma-01_Pizza_prosciutto_Echte_Napoli.png"
+ },
+ "fassade": {
+  "tipo": "haus",
+  "sizes": [
+   [
+    "fassade-1080.webp",
+    1080,
+    990
+   ],
+   [
+    "fassade-640.webp",
+    640,
+    587
+   ]
+  ],
+  "colore": "#736f77",
+  "originale": "fotogramma-05_Facciata_con_indirizzo.png"
+ },
+ "disco": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "disco-1400.webp",
+    1400,
+    1400
+   ],
+   [
+    "disco-1000.webp",
+    1000,
+    1000
+   ],
+   [
+    "disco-640.webp",
+    640,
+    640
+   ]
+  ],
+  "colore": "#102d46",
+  "originale": "21_Pizza_prosciutto_funghi_dallalto.jpg"
+ },
+ "vesuv": {
+  "tipo": "landschaft",
+  "sizes": [
+   [
+    "vesuv-1600.webp",
+    1600,
+    1000
+   ],
+   [
+    "vesuv-1000.webp",
+    1000,
+    625
+   ],
+   [
+    "vesuv-640.webp",
+    640,
+    400
+   ]
+  ],
+  "colore": "#929fba",
+  "originale": "commons-vesuv.jpg"
+ },
+ "see": {
+  "tipo": "landschaft",
+  "sizes": [
+   [
+    "see-1600.webp",
+    1600,
+    1000
+   ],
+   [
+    "see-1000.webp",
+    1000,
+    625
+   ],
+   [
+    "see-640.webp",
+    640,
+    400
+   ]
+  ],
+  "colore": "#7b90a9",
+  "originale": "commons-ueberlingen.jpg"
+ }
+}

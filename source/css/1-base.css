@@ -1,0 +1,57 @@
+@font-face{font-family:"Bodoni Moda";src:url("../fonts/bodoni-moda.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url("../fonts/bodoni-moda-italic.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url("../fonts/hanken-grotesk.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fallback Bodoni";src:local("Georgia"),local("Times New Roman");size-adjust:98%}
+:root{--blue:#102D46;--blue2:#0b2136;--blue3:#1b4160;--ivory:#F5EFE2;--red:#B93629;--red2:#9e2b20;--char:#25231F;--gold:#B49A65;--goldl:#d9c495;--farina:#FFFCF5;--olive:#68704C;--stone:#D8CEBE;--mute:#625c50;
+--tile-l:/*TILE-LIGHT*/;--tile-d:/*TILE-DARK*/;
+--se:"Bodoni Moda","Fallback Bodoni",Georgia,serif;--sa:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+--g:clamp(1.25rem,4.4vw,4.5rem);--sec:clamp(4.5rem,9.5vw,9rem);--hd:76px;--ease:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hd) - 1px);-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--ivory)}
+html.still{scroll-behavior:auto}html.locked{overflow:hidden}
+body{margin:0;font:400 1.0625rem/1.62 var(--sa);color:var(--char);background:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,figure,ul,ol,dl,dd,table,fieldset,blockquote{margin:0;padding:0;border:0}ul,ol{list-style:none}
+img,svg{display:block;max-width:100%}img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+address{font-style:normal}
+h1,h2,h3{font-family:var(--se);font-weight:500;line-height:1.04;letter-spacing:-.018em;text-wrap:balance;font-optical-sizing:auto}
+h2{font-size:clamp(2.35rem,5vw,4.6rem)}h3{font-size:clamp(1.5rem,2.3vw,2.15rem);line-height:1.12;letter-spacing:-.01em}
+p{text-wrap:pretty}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:1480px;margin-inline:auto;padding-inline:var(--g)}
+.kick{font-size:.9rem;font-weight:600;color:var(--red);margin-bottom:1rem}
+.lead,.pr,.dish__p,.cal__h p,.big{font-variation-settings:"opsz" 11}h3,.pic__n,.empty__t,.rev li a{font-variation-settings:"opsz" 28}h1,h2{font-variation-settings:"opsz" 60}
+.lead{font-family:var(--se);font-size:clamp(1.3rem,1.9vw,1.75rem);line-height:1.36;letter-spacing:-.005em}
+.ico{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+.hero :focus-visible,.hd:not(.solid) :focus-visible,.terr :focus-visible,.tale :focus-visible,.ft :focus-visible,.light :focus-visible,.full :focus-visible,.bar :focus-visible{outline-color:var(--goldl)}
+#main:focus{outline:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:52px;padding:.7rem 1.55rem;font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;border:1.5px solid transparent;border-radius:2px;transition:background .25s,color .25s,border-color .25s}
+.btn .ico{transition:transform .35s var(--ease)}.btn:hover .ico{transform:translateX(3px)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red2)}
+.btn.blue{background:var(--blue);color:var(--ivory)}.btn.blue:hover{background:var(--blue3)}
+.btn.line{border-color:currentColor}.btn.line:hover{background:var(--char);color:var(--farina);border-color:var(--char)}
+.btn.ghost,.btn.line-l{border-color:rgba(245,239,226,.6);color:var(--ivory)}.btn.ghost:hover,.btn.line-l:hover{background:var(--ivory);color:var(--blue);border-color:var(--ivory)}
+.btn.wide{width:100%}.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.link{font-weight:600;text-decoration:underline;text-underline-offset:.25em;min-height:44px}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:99;background:var(--farina);padding:.8rem 1.2rem;font-weight:600}.skip:focus{top:1rem}
+.demo{background:var(--blue2);color:#d9d3c5;text-align:center;font-size:.8125rem;line-height:1.35;padding:.45rem 1rem}
+/* intestazione */
+.hd{position:sticky;top:0;z-index:40;height:var(--hd);color:var(--ivory);transition:background .35s,color .35s,box-shadow .35s}
+.hd::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--blue),var(--blue));opacity:0;transition:opacity .35s}
+.hd.moved::before{opacity:.94}.hd.solid{color:var(--char);box-shadow:0 1px 0 rgba(37,35,31,.12)}.hd.solid::before{background:var(--farina);opacity:1}
+.hd__in{position:relative;height:100%;max-width:1480px;margin:auto;padding-inline:var(--g);display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.logo{display:block;flex:none}.logo span{display:none}.logo svg{height:44px;width:auto}
+.hd:not(.solid) .lg.l,.hd.solid .lg.d{display:block}
+.nav{display:flex;gap:clamp(1rem,2.1vw,2.2rem);margin-left:auto}
+.nav a{position:relative;text-decoration:none;font-weight:500;font-size:1rem;padding:.7rem 0;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:.45rem;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.hd__r{display:flex;align-items:center;gap:.6rem}
+.set-b,.burger{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:48px;height:48px;padding:0 .6rem;border-radius:2px}.set-b b{font-weight:600;font-size:.95rem}
+.set-b:hover,.burger:hover{background:rgba(180,154,101,.22)}.burger{display:none}.burger .ico{width:1.7rem;height:1.7rem}
+.hd__cta{min-height:46px;padding-block:.5rem;white-space:nowrap}
+@media(max-width:1080px){.nav,.hd__cta{display:none}.burger{display:inline-flex}}
+@media(max-width:640px){:root{--hd:64px}.logo svg{height:38px}.hd:not(.solid) .lg.l,.hd.solid .lg.d{display:none}.hd:not(.solid) .sm.l,.hd.solid .sm.d{display:block}}
