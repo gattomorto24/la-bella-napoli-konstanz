@@ -20,13 +20,14 @@ window.LBN_CONFIG = {
     country: "DE",
     phoneDisplay: "+49 7533 2599",
     phone: "+4975332599",
-    email: null,                   // non individuata: da fornire dal gestore
+    legalName: "Ristorante Pizzeria La Bella Napoli",
+    email: "labellanapoli2026@gmail.com",   // dal biglietto del locale
     mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Moosweg%2015%2C%2078465%20Konstanz"
   },
 
-  /* ORARI. 0 = domenica ... 6 = sabato. null = chiuso. Fonte: carta del locale e tre schede pubbliche. */
+  /* ORARI. 0 = domenica ... 6 = sabato. null = chiuso. Fonte: carta e biglietto del locale. */
   hours: {
-    confirmed: false,
+    confirmed: true,
     timeZone: "Europe/Berlin",
     week: {
       1: ["17:00", "22:00"],
@@ -61,14 +62,17 @@ window.LBN_CONFIG = {
   },
 
   menu: {
-    pricesConfirmed: false,        // true solo dopo conferma del gestore: attiva anche il totale
+    pricesConfirmed: true,         // prezzi dalla carta del locale. false nasconde il totale dell'asporto
     allergensConfirmed: false,     // true solo dopo aver compilato gli allergeni di ogni piatto
     defaultView: "card"            // "card" oppure "photos"
   },
 
   terrace: { enabled: true },
 
-  /* Collegamenti esterni alle recensioni. Nessun voto viene riportato sul sito. */
+  /* Valutazione Google riportata a mano: aggiornarla insieme alla data, oppure mettere null per nasconderla. */
+  googleRating: { value: 4.8, count: 60, asOf: "2026-12" },
+
+  /* Collegamenti esterni alle recensioni. */
   reviews: [
     { name: "Tripadvisor", url: "https://www.tripadvisor.de/Restaurant_Review-g198393-d34430004-Reviews-La_Bella_Napoli-Konstanz_Baden_Wurttemberg.html" },
     { name: "Google Maps", url: "https://www.google.com/maps/search/?api=1&query=La%20Bella%20Napoli%20Moosweg%2015%20Konstanz" },

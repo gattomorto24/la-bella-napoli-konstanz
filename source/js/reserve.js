@@ -8,7 +8,7 @@
   function shift(m, n) { var a = m.split('-'), d = new Date(Date.UTC(+a[0], a[1] - 1 + n, 1)); return L.iso(d).slice(0, 7); }
   function drawCal(focus) {
     var y = +st.month.slice(0, 4), m = +st.month.slice(5) - 1, first = new Date(Date.UTC(y, m, 1)), days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), off = (first.getUTCDay() + 6) % 7, now = L.now().date, h = '', i;
-    var wd = [0, 1, 2, 3, 4, 5, 6].map(function (i) { var d = new Date(Date.UTC(2026, 1, 2 + i)); return '<th scope="col"><span aria-hidden="true">' + new Intl.DateTimeFormat(L.locale(), { weekday: 'short', timeZone: 'UTC' }).format(d).replace('.', '').slice(0, 2) + '</span><span class="vh">' + new Intl.DateTimeFormat(L.locale(), { weekday: 'long', timeZone: 'UTC' }).format(d) + '</span></th>'; }).join('');
+    var wd = [0, 1, 2, 3, 4, 5, 6].map(function (i) { var d = new Date(Date.UTC(2026, 1, 2 + i)); return '<th scope="col"><span aria-hidden="true">' + R.dtf(L.locale(), { weekday: 'short', timeZone: 'UTC' }).format(d).replace('.', '').slice(0, 2) + '</span><span class="vh">' + R.dtf(L.locale(), { weekday: 'long', timeZone: 'UTC' }).format(d) + '</span></th>'; }).join('');
     var inM = st.focus && st.focus.slice(0, 7) === st.month && ok(st.focus) ? st.focus : st.date && st.date.slice(0, 7) === st.month ? st.date : '';
     if (!inM) for (i = 1; i <= days; i++) { var c = st.month + '-' + (i < 10 ? '0' : '') + i; if (ok(c)) { inM = c; break; } }
     for (i = 0; i < off; i++) h += '<td></td>';
@@ -17,7 +17,7 @@
       h += '<td><button type="button" data-d="' + d + '"' + (can ? '' : ' aria-disabled="true"') + ' tabindex="' + (d === inM ? 0 : -1) + '"' + (d === st.date ? ' aria-pressed="true"' : ' aria-pressed="false"') + (d === now ? ' aria-current="date"' : '') + ' class="' + (shut ? 'shut' : '') + '" aria-label="' + L.fdate(d) + (shut ? ', ' + e(L.t('res.closedday')) : '') + '">' + i + '</button></td>';
       if ((off + i) % 7 === 0) h += '</tr><tr>';
     }
-    cal.innerHTML = '<div class="cal__h"><button type="button" data-m="-1" aria-label="' + e(L.t('res.prevm')) + '"' + (st.month <= now.slice(0, 7) ? ' disabled' : '') + '>' + R.icon('left') + '</button><p id="cal-m" aria-live="polite">' + new Intl.DateTimeFormat(L.locale(), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(first) + '</p><button type="button" data-m="1" aria-label="' + e(L.t('res.nextm')) + '"' + (st.month >= last().slice(0, 7) ? ' disabled' : '') + '>' + R.icon('right') + '</button></div><table aria-labelledby="cal-l cal-m" aria-describedby="cal-h"><thead><tr>' + wd + '</tr></thead><tbody><tr>' + h + '</tr></tbody></table>';
+    cal.innerHTML = '<div class="cal__h"><button type="button" data-m="-1" aria-label="' + e(L.t('res.prevm')) + '"' + (st.month <= now.slice(0, 7) ? ' disabled' : '') + '>' + R.icon('left') + '</button><p id="cal-m" aria-live="polite">' + R.dtf(L.locale(), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(first) + '</p><button type="button" data-m="1" aria-label="' + e(L.t('res.nextm')) + '"' + (st.month >= last().slice(0, 7) ? ' disabled' : '') + '>' + R.icon('right') + '</button></div><table aria-labelledby="cal-l cal-m" aria-describedby="cal-h"><thead><tr>' + wd + '</tr></thead><tbody><tr>' + h + '</tr></tbody></table>';
     if (focus) { var b = $('[data-d="' + focus + '"]', cal); if (b) b.focus(); }
   }
   function times() {

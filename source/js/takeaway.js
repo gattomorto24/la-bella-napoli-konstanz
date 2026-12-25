@@ -2,7 +2,7 @@
 (function () {
   var L = window.LBN, R = window.LBN_R, C = window.LBN_CONFIG, X = C.takeaway, $ = L.$, e = R.esc; if (!X.enabled) return;
   var cart = [], st = { step: 'list', day: '', time: '', note: '', err: '' }, box = $('#take'), fab = $('#fab');
-  var count = function () { return cart.reduce(function (a, c) { return a + c.n; }, 0); }, nm = function (c) { return L.dish(c.id).name[L.lang]; };
+  var count = function () { return cart.reduce(function (a, c) { return a + c.n; }, 0); }, nm = function (c) { return R.label(window.LBN_MENU, L.dish(c.id), L.lang); };
   L.cart = function () { return cart.map(function (c) { return { id: c.id, n: c.n }; }); };
   function badge(p) { var n = count(); fab.hidden = !n; $('#fab-n').textContent = n; fab.setAttribute('aria-label', L.t('take.open', { n: n })); if (p) { fab.classList.remove('pop'); void fab.offsetWidth; fab.classList.add('pop'); } }
   function days() { var o = [], d = L.now().date; for (var i = 0; i < X.maxDaysAhead; i++) { if (L.usable(d, X.stepMinutes)) o.push(d); d = L.addDays(d, 1); } return o; }
@@ -16,12 +16,12 @@
     } else {
       var rows = '<ul class="cart ro">' + cart.map(function (c) { return '<li><b>' + c.n + ' ×</b> <span>' + e(nm(c)) + '</span></li>'; }).join('') + '</ul><dl><div><dt>' + e(t('take.day')) + '</dt><dd>' + L.fdate(st.day) + '</dd></div><div><dt>' + e(t('take.time')) + '</dt><dd>' + e(t('res.clock', { t: st.time })) + '</dd></div>' + (st.note ? '<div><dt>' + e(t('take.note')) + '</dt><dd>' + e(st.note) + '</dd></div>' : '') + '</dl>';
       h = st.step === 'sum' ? '<div class="sum"><h3 tabindex="-1">' + e(t('take.sum')) + '</h3>' + rows + total() + '<p class="draft">' + e(t('menu.allergy')) + '</p><div class="cta"><button class="btn red" type="button" data-t="send">' + e(t('res.send')) + '</button><button class="btn line" type="button" data-t="edit">' + e(t('res.edit')) + '</button></div></div>'
-        : '<div class="sum"><span class="ok">' + R.icon('check') + '</span><h3 tabindex="-1">' + e(t('take.done.title')) + '</h3><p class="final" role="status">' + e(t('take.done')) + '</p>' + rows + '<div class="cta"><button class="btn line" type="button" data-t="new">' + e(t('res.again')) + '</button></div></div>';
+        : '<div class="sum"><span class="ok">' + R.icon('check') + '</span><h3 tabindex="-1">' + e(t('take.done.title')) + '</h3><p class="final" role="status">' + e(t('take.done')) + '</p>' + rows + '<div class="cta"><button class="btn line" type="button" data-t="new">' + e(t('take.again')) + '</button></div></div>';
     }
     box.innerHTML = h;
     var d = $('#t-day'); if (d) { if (st.day && days().indexOf(st.day) >= 0) d.value = st.day; else st.day = d.value; var ti = $('#t-time'); L.fillTimes(ti, st.day, X.stepMinutes); ti.value = st.time; if (ti.selectedIndex < 0) { ti.value = ''; st.time = ''; } $('#t-note').value = st.note; }
   }
-  L.addToCart = function (id) { var d = L.dish(id); if (!d || d.status !== 'card') return; var c = cart.find(function (c) { return c.id === id; }); if (c) c.n = Math.min(X.maxQuantity, c.n + 1); else cart.push({ id: id, n: 1 }); if (st.step === 'done') st.step = 'list'; badge(true); draw(); L.toast(L.t('menu.added', { x: d.name[L.lang] })); };
+  L.addToCart = function (id) { var d = L.dish(id); if (!d || d.status !== 'card' || d.price === null) return; var c = cart.find(function (c) { return c.id === id; }); if (c) c.n = Math.min(X.maxQuantity, c.n + 1); else cart.push({ id: id, n: 1 }); if (st.step === 'done') st.step = 'list'; badge(true); draw(); L.toast(L.t('menu.added', { x: R.label(window.LBN_MENU, d, L.lang) })); };
   document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-add]'); if (b) L.addToCart(b.getAttribute('data-add')); });
   box.addEventListener('click', function (ev) {
     var q = ev.target.closest('[data-q]'), r = ev.target.closest('[data-rm]'), a = ev.target.closest('[data-t]'), id, k;

@@ -1,9 +1,12 @@
 import { vesuvio, acqua } from './scene.mjs';
 export const GALLERY = [
-  ['mortadella', 'gal.mortadella', 'food', 'w'], ['bruschetta', 'gal.bruschetta', 'food', 't'], ['margherita', 'gal.margherita', 'food', 'w'], ['tartufo', 'gal.tartufo', 'food', 't'],
-  ['panuozzo', 'gal.panuozzo', 'food', 'b'], ['fassade', 'terrace.fassade', 'place', 's'], ['calzone', 'gal.calzone', 'food', 't'], ['funghi', 'gal.funghi', 'food', 's'],
-  ['vesuv', 'about.naples', 'land', 'w'], ['pizza-fritta-innen', 'gal.innen', 'food', 's'], ['pane', 'gal.pane', 'place', 't'], ['tiramisu', 'gal.tiramisu', 'food', 's'],
-  ['antipasto', 'gal.antipasto', 'food', 'w'], ['prosciutto', 'gal.prosciutto', 'food', 't'], ['see', 'about.lake', 'land', 'w'], ['pizza-fritta', 'gal.fritta', 'food', 's']];
+  ['mortadella', 'gal.mortadella', 'food', 'w'], ['bruschetta', 'gal.bruschetta', 'food', 't'], ['suppe', 'gal.suppe', 'food', 't'],
+  ['frutti-mare', 'gal.frutti', 'food', 's'], ['panuozzo-karte', 'gal.karte', 'place', 't'], ['margherita', 'gal.margherita', 'food', 'w'], ['genovese', 'gal.genovese', 'food', 's'],
+  ['friarielli', 'gal.friarielli', 'food', 'w'], ['tartufo', 'gal.tartufo', 'food', 't'], ['fassade', 'terrace.fassade', 'place', 't'],
+  ['panuozzo', 'gal.panuozzo', 'food', 'b'], ['fritto-mare', 'gal.mare', 'food', 's'], ['calzone', 'gal.calzone', 'food', 't'], ['funghi', 'gal.funghi', 'food', 't'], ['lasagne', 'gal.lasagna', 'food', 's'],
+  ['antipasto-chef', 'gal.chef', 'food', 'w'], ['vesuv', 'about.naples', 'land', 'w'],
+  ['tonno', 'gal.tonno', 'food', 's'], ['prosciutto', 'gal.prosciutto', 'food', 't'], ['pizza-fritta-innen', 'gal.innen', 'food', 't'], ['pollo', 'gal.pollo', 'food', 's'], ['tiramisu', 'gal.tiramisu', 'food', 's'], ['bolognese', 'gal.bolognese', 'food', 's'],
+  ['see', 'about.lake', 'land', 'w'], ['pane', 'gal.pane', 'place', 't'], ['pizza-fritta', 'gal.fritta', 'food', 't']];
 export function page({ lang, t, C, M, IMG, R, head, scripts, logo }) {
   const e = R.esc, k = key => `data-i18n="${key}">${e(t[key])}`, ic = R.icon, tel = 'tel:' + C.contact.phone;
   const cap = (id, key) => `<figcaption><span ${k(key)}</span> <small ${k('photo.' + (IMG[id].tipo === 'landschaft' ? 'landscape' : IMG[id].tipo === 'haus' ? 'house' : 'guest'))}</small></figcaption>`;
@@ -19,13 +22,13 @@ ${head}
 </head>
 <body>
 <a class="skip" href="#main" ${k('skip')}</a>
-${C.demo ? `<p class="demo" ${k('demo.bar')}</p>` : ''}
+${C.demo ? `<aside class="demo" data-i18n-label="demo.label" aria-label="${e(t['demo.label'])}"><span ${k('demo.bar')}</span></aside>` : ''}
 <header class="hd" id="hd">
   <div class="hd__in">
     <a class="logo" href="#top" data-i18n-label="nav.logo" aria-label="${e(t['nav.logo'])}"><span class="lg l">${logo('orizzontale-chiaro')}</span><span class="lg d">${logo('orizzontale-scuro')}</span><span class="sm l">${logo('compatto-chiaro')}</span><span class="sm d">${logo('compatto-scuro')}</span></a>
     <nav class="nav" data-i18n-label="nav.label" aria-label="${e(t['nav.label'])}">${nav.map(([h, key]) => `<a href="${h}" ${k(key)}</a>`).join('')}</nav>
     <div class="hd__r">
-      <button class="set-b" type="button" id="set-b" aria-haspopup="dialog" data-i18n-label="set.open" aria-label="${e(t['set.open'])}">${ic('globe')}<b data-langcode>${lang.toUpperCase()}</b></button>
+      <button class="set-b" type="button" id="set-b" aria-haspopup="dialog">${ic('globe')}<span class="vh" ${k('set.open')}</span> <b data-langcode>${lang.toUpperCase()}</b></button>
       <a class="btn red hd__cta" href="#table" ${k('nav.table')}</a>
       <button class="burger" type="button" id="burger" aria-haspopup="dialog" data-i18n-label="nav.open" aria-label="${e(t['nav.open'])}">${ic('menu')}</button>
     </div>
@@ -35,9 +38,9 @@ ${C.demo ? `<p class="demo" ${k('demo.bar')}</p>` : ''}
 <main id="main" tabindex="-1">
 <section class="hero" id="top">
   <div class="hero__sky" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i></div>
-  <div class="hero__sun"><div class="rise"><div class="spin">${R.img(IMG, 'disco', '(min-width:900px) min(80vh,54vw), 100vw', t['hero.alt'], { eager: 1, i18n: 'hero.alt', big: 1 })}</div></div></div>
+  <div class="hero__sun"><div class="rise"><div class="spin">${R.img(IMG, 'disco', '(min-width:900px) min(74vh,50vw), min(86vw,46vh)', t['hero.alt'], { eager: 1, i18n: 'hero.alt', big: 1 })}</div></div></div>
   ${vesuvio()}
-  <div class="hero__sea" aria-hidden="true"><div class="refl"><div class="rise"><div class="spin">${R.img(IMG, 'disco', '(min-width:900px) 40vw, 80vw', '').replace(' loading="lazy"', '')}</div></div></div>${acqua()}</div>
+  <div class="hero__sea" aria-hidden="true"><div class="refl"><div class="rise"><div class="spin">${R.img(IMG, 'disco', '(min-width:900px) min(74vh,50vw), min(86vw,46vh)', '').replace(' loading="lazy"', '')}</div></div></div>${acqua()}</div>
   <div class="wrap hero__copy">
     <p class="kick" ${k('hero.kicker')}</p>
     <h1><span ${k('hero.t1')}</span> <em ${k('hero.t2')}</em></h1>
@@ -54,6 +57,7 @@ ${C.demo ? `<p class="demo" ${k('demo.bar')}</p>` : ''}
   </div>
   <div class="wrap about__g">
     <div><p class="kick" ${k('about.kicker')}</p><h2 id="about-h" ${k('about.title')}</h2><span class="seal" aria-hidden="true">${logo('sigillo-scuro')}</span></div>
+    <figure class="about__f rv">${R.img(IMG, 'panuozzo-karte', '(min-width:900px) 38vw, 92vw', t['gal.karte'], { i18n: 'gal.karte' })}</figure>
     <div class="prose"><p class="lead" ${k('about.p1')}</p><p ${k('about.p2')}</p><p class="tiny" ${k('about.landnote')}</p></div>
   </div>
 </section>
@@ -74,10 +78,10 @@ ${C.demo ? `<p class="demo" ${k('demo.bar')}</p>` : ''}
     <div class="s-two">
       <article class="s-a"><figure class="rv">${R.img(IMG, 'panuozzo', '(min-width:900px) 46vw, 92vw', t['gal.panuozzo'], { i18n: 'gal.panuozzo' })}</figure><div><h3>Panuozzo Mortadella Pistacchio</h3><p ${k('spec.panuozzo')}</p>${eur('panuozzo-mortadella-pistacchio')}</div></article>
       <article class="s-b"><div><h3>Fritto Misto</h3><p ${k('spec.fritto')}</p>${eur('fritto-misto')}</div><figure class="rv">${R.img(IMG, 'crocche', '(min-width:900px) 26vw, 70vw', '')}</figure></article>
-      <article class="s-c"><h3>Montanara</h3><p ${k('spec.montanara')}</p>${eur('montanara')}</article>
+      <article class="s-b s-c"><div><p class="new" ${k('spec.new')}</p><h3>Fritto di Mare</h3><p ${k('spec.mare')}</p></div><figure class="rv">${R.img(IMG, 'fritto-mare', '(min-width:900px) 26vw, 92vw', t['gal.mare'], { i18n: 'gal.mare' })}</figure></article>
     </div>
   </div>
-  <div class="tale"><div class="wrap"><p class="tale__p" ${k('spec.genovese.pre')}</p><h3>Genovese Napoletana</h3><p ${k('spec.genovese')}</p><a class="btn line-l" href="#menu"><span ${k('spec.cta')}</span>${ic('arrow')}</a></div></div>
+  <div class="tale"><figure class="tale__f">${R.img(IMG, 'genovese', '(min-width:900px) 46vw, 100vw', t['gal.genovese'], { i18n: 'gal.genovese' })}</figure><div class="wrap"><p class="tale__p" ${k('spec.genovese.pre')}</p><h3>Genovese Napoletana</h3><p ${k('spec.genovese')}</p>${eur('genovese')}<a class="btn line-l" href="#menu"><span ${k('spec.cta')}</span>${ic('arrow')}</a></div></div>
 </section>
 
 <section class="menu" id="menu" aria-labelledby="menu-h">
@@ -91,7 +95,6 @@ ${C.demo ? `<p class="demo" ${k('demo.bar')}</p>` : ''}
     <div class="filters">
       <div class="search">${ic('search')}<label class="vh" for="q" ${k('menu.search')}</label><input id="q" type="search" autocomplete="off" enterkeyhint="search" data-i18n-ph="menu.search" placeholder="${e(t['menu.search'])}"></div>
       <div class="sel"><label class="vh" for="ing" ${k('menu.ingredient')}</label><select id="ing"></select></div>
-      <label class="tick"><input type="checkbox" id="onlyprice"><span ${k('menu.onlycard')}</span></label>
       <p class="count" id="count" role="status"></p>
     </div>
   </div></div>
@@ -134,11 +137,11 @@ ${C.terrace.enabled ? `<section class="terr" aria-labelledby="terr-h"><div class
   </div>
 </div></section>
 
-<section class="rev" aria-labelledby="rev-h"><div class="wrap rev__g"><div><h2 id="rev-h" ${k('rev.title')}</h2><p ${k('rev.text')}</p></div><ul>${C.reviews.map(r => `<li><a href="${e(r.url)}" target="_blank" rel="noopener noreferrer">${e(r.name)}<span class="vh"> (<span ${k('rev.new')}</span>)</span>${ic('ext')}</a></li>`).join('')}</ul></div></section>
+<section class="rev" aria-labelledby="rev-h"><div class="wrap rev__g"><div><h2 id="rev-h" ${k('rev.title')}</h2><p ${k('rev.text')}</p></div>${C.googleRating ? `<div class="rate" id="rate">${R.rating(C.googleRating, lang, t)}</div>` : ''}<ul>${C.reviews.map(r => `<li><a href="${e(r.url)}" target="_blank" rel="noopener noreferrer">${e(r.name)}<span class="vh"> (<span ${k('rev.new')}</span>)</span>${ic('ext')}</a></li>`).join('')}</ul></div></section>
 
 <section class="con" id="contact" aria-labelledby="con-h"><div class="wrap con__g">
   <div class="con__t"><p class="kick" ${k('con.kicker')}</p><h2 id="con-h" ${k('con.title')}</h2>
-    <address><strong>${e(C.contact.name)}</strong><br>${e(C.contact.street)}<br>${C.contact.postalCode} ${e(C.contact.city)}-${e(C.contact.district)}<br><a class="big" href="${tel}">${C.contact.phoneDisplay}</a></address>
+    <address><strong>${e(C.contact.name)}</strong><br>${e(C.contact.street)}<br>${C.contact.postalCode} ${e(C.contact.city)}-${e(C.contact.district)}<br><a class="big" href="${tel}">${C.contact.phoneDisplay}</a>${C.contact.email ? `<br><a class="mail" href="mailto:${e(C.contact.email)}">${e(C.contact.email)}</a>` : ''}</address>
     <div class="cta"><a class="btn red" href="${e(C.contact.mapsUrl)}" target="_blank" rel="noopener noreferrer"><span ${k('con.route')}</span>${ic('ext')}</a><a class="btn line" href="${tel}">${ic('phone')}<span ${k('con.call')}</span></a><a class="btn line" href="#table" ${k('nav.table')}</a></div></div>
   <div class="con__h"><h3 ${k('con.hours')}</h3><table><caption class="vh" ${k('con.hours')}</caption><tbody id="hours">${R.hours(C, lang, t, null)}</tbody></table><div id="exceptions"></div><p class="hint" ${k('con.hoursnote')}</p></div>
 </div></section>
@@ -147,8 +150,8 @@ ${C.terrace.enabled ? `<section class="terr" aria-labelledby="terr-h"><div class
 <footer class="ft"><i class="ft__b" aria-hidden="true"></i><div class="wrap ft__g">
   <div class="ft__l">${logo('principale-chiaro')}</div>
   <p class="ft__s" ${k('foot.slogan')}</p>
-  <nav data-i18n-label="nav.label" aria-label="${e(t['nav.label'])}">${nav.map(([h, key]) => `<a href="${h}" ${k(key)}</a>`).join('')}</nav>
-  <div class="ft__c">${e(C.contact.street)}, ${C.contact.postalCode} ${e(C.contact.city)}<br><a href="${tel}">${C.contact.phoneDisplay}</a></div>
+  <nav data-i18n-label="foot.nav" aria-label="${e(t['foot.nav'])}">${nav.map(([h, key]) => `<a href="${h}" ${k(key)}</a>`).join('')}</nav>
+  <div class="ft__c">${e(C.contact.street)}, ${C.contact.postalCode} ${e(C.contact.city)}<br><a href="${tel}">${C.contact.phoneDisplay}</a>${C.contact.email ? `<br><a href="mailto:${e(C.contact.email)}">${e(C.contact.email)}</a>` : ''}</div>
   <div class="ft__x">${[['d-imprint', 'foot.imprint'], ['d-privacy', 'foot.privacy'], ['d-allergens', 'menu.legend'], ['d-credits', 'foot.credits']].map(([d, key]) => `<button type="button" data-open="${d}" ${k(key)}</button>`).join('')}</div>
   <p class="ft__d" ${k('foot.demo')}</p>
 </div></footer>
@@ -162,7 +165,7 @@ ${C.takeaway.enabled ? `<button class="fab" id="fab" type="button" data-open="d-
 <dialog class="dlg dish" id="d-dish" aria-labelledby="dish-h"><div class="dlg__in" id="dish"></div></dialog>
 <dialog class="dlg light" id="d-shot" data-i18n-label="gal.dialog" aria-label="${e(t['gal.dialog'])}"><div class="light__in">${x}<button class="ar prev" type="button" data-i18n-label="gal.prev" aria-label="${e(t['gal.prev'])}">${ic('left')}</button><figure id="shot"></figure><button class="ar next" type="button" data-i18n-label="gal.next" aria-label="${e(t['gal.next'])}">${ic('right')}</button></div></dialog>
 ${C.takeaway.enabled ? `<dialog class="dlg side" id="d-take" aria-labelledby="take-h"><div class="dlg__in">${x}<h2 id="take-h" ${k('take.title')}</h2><div id="take"></div></div></dialog>` : ''}
-<dialog class="dlg text" id="d-imprint" aria-labelledby="imp-h"><div class="dlg__in">${x}<h2 id="imp-h" ${k('foot.imprint')}</h2><p class="draft" ${k('leg.draft')}</p><h3 ${k('leg.imp.h1')}</h3><dl>${['name', 'rep'].map(f => `<dt ${k('leg.imp.' + f)}</dt><dd class="todo" ${k('leg.todo')}</dd>`).join('')}<dt ${k('con.address')}</dt><dd>${e(C.contact.name)}, ${e(C.contact.street)}, ${C.contact.postalCode} ${e(C.contact.city)}</dd><dt ${k('con.phone')}</dt><dd>${C.contact.phoneDisplay}</dd>${['mail', 'vat', 'reg', 'auth'].map(f => `<dt ${k('leg.imp.' + f)}</dt><dd class="todo" ${k('leg.todo')}</dd>`).join('')}</dl></div></dialog>
+<dialog class="dlg text" id="d-imprint" aria-labelledby="imp-h"><div class="dlg__in">${x}<h2 id="imp-h" ${k('foot.imprint')}</h2><p class="draft" ${k('leg.draft')}</p><h3 ${k('leg.imp.h1')}</h3><dl>${['name', 'rep'].map(f => `<dt ${k('leg.imp.' + f)}</dt><dd class="todo" ${k('leg.todo')}</dd>`).join('')}<dt ${k('con.address')}</dt><dd>${e(C.contact.legalName || C.contact.name)}, ${e(C.contact.street)}, ${C.contact.postalCode} ${e(C.contact.city)}</dd><dt ${k('con.phone')}</dt><dd>${C.contact.phoneDisplay}</dd>${C.contact.email ? `<dt ${k('leg.imp.mail')}</dt><dd>${e(C.contact.email)}</dd>` : ''}${[...(C.contact.email ? [] : ['mail']), 'vat', 'reg', 'auth'].map(f => `<dt ${k('leg.imp.' + f)}</dt><dd class="todo" ${k('leg.todo')}</dd>`).join('')}</dl></div></dialog>
 <dialog class="dlg text" id="d-privacy" aria-labelledby="pri-h"><div class="dlg__in">${x}<h2 id="pri-h" ${k('foot.privacy')}</h2><p class="draft" ${k('leg.draft')}</p><h3 ${k('leg.pri.h1')}</h3><p ${k('leg.pri.p1')}</p><p ${k('leg.pri.p2')}</p><h3 ${k('leg.pri.h2')}</h3><p ${k('leg.pri.p3')}</p><h3 ${k('leg.pri.h3')}</h3><p ${k('leg.pri.p4')}</p></div></dialog>
 <dialog class="dlg text" id="d-allergens" aria-labelledby="all-h"><div class="dlg__in">${x}<h2 id="all-h" ${k('menu.legend')}</h2><p class="draft" ${k('menu.allergy')}</p><p ${k('leg.all.p')}</p><ol class="alg" id="alg">${t._allergens.map(a => `<li>${e(a)}</li>`).join('')}</ol><p ${k('leg.all.cross')}</p><h3 ${k('leg.add.h')}</h3><p ${k('leg.add.p')}</p><ul class="alg" id="adt">${t._additives.map(a => `<li>${e(a)}</li>`).join('')}</ul></div></dialog>
 <dialog class="dlg text" id="d-credits" aria-labelledby="cre-h"><div class="dlg__in">${x}<h2 id="cre-h" ${k('foot.credits')}</h2><p ${k('leg.cred.p')}</p><dl><dt ${k('about.naples')}</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Boat_and_Mount_Vesuvius_in_the_gulf_of_Naples.jpg" target="_blank" rel="noopener noreferrer">Boat and Mount Vesuvius in the gulf of Naples</a>, PaestumPaestum, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, <span ${k('leg.cred.changed')}</span></dd><dt ${k('about.lake')}</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Swiss_Alps_remote_view_from_%C3%9Cberlingen.jpg" target="_blank" rel="noopener noreferrer">Swiss Alps remote view from Überlingen</a>, Alexander Reuss, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, <span ${k('leg.cred.changed')}</span></dd><dt ${k('leg.cred.fonts')}</dt><dd>Bodoni Moda, Hanken Grotesk, SIL Open Font License 1.1</dd></dl></div></dialog>

@@ -1,7 +1,7 @@
 /* Menu digitale: categorie, ricerca, filtri, due viste, dettaglio */
 (function () {
   var L = window.LBN, R = window.LBN_R, M = window.LBN_MENU, C = window.LBN_CONFIG, IMG = window.LBN_IMG, $ = L.$, $$ = L.$$;
-  var st = L.menuState = { view: C.menu.defaultView, q: '', cat: '', ing: '', onlyPrice: false }, box = $('#menu-list'), LI = { de: 0, it: 1, en: 2 };
+  var st = L.menuState = { view: C.menu.defaultView, q: '', cat: '', ing: '' }, box = $('#menu-list'), LI = { de: 0, it: 1, en: 2 };
   function draw(anim) {
     var r = R.menu(M, C, IMG, st, L.lang, window.LBN_I18N[L.lang]);
     box.innerHTML = r.html; box.className = 'paper v-' + st.view + (anim ? ' in' : '');
@@ -14,16 +14,15 @@
     var o = Object.keys(used).map(function (i) { return [i, M.ingredients[i][LI[L.lang]]]; }).sort(function (a, b) { return a[1].localeCompare(b[1], L.lang); });
     $('#ing').innerHTML = '<option value="">' + L.t('menu.ingredient.any') + '</option>' + o.map(function (x) { return '<option value="' + x[0] + '">' + R.esc(x[1]) + '</option>'; }).join(''); $('#ing').value = st.ing;
   }
-  function toTop() { var y = $('#tools').getBoundingClientRect(), p = box.getBoundingClientRect().top; if (p < 0) window.scrollTo({ top: window.scrollY + p - y.height - $('#hd').offsetHeight - 24, behavior: 'auto' }); }
+  function toTop() { var y = $('#tools'), h = y.offsetHeight + parseFloat(getComputedStyle(y).top), p = box.getBoundingClientRect().top; if (p < 0 || p > innerHeight * .6) window.scrollTo({ top: window.scrollY + p - h - 24, behavior: 'auto' }); }
   $('#catnav').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; st.cat = b.getAttribute('data-cat'); cats(); draw(true); toTop();
     var n = $('#catnav'); n.scrollTo({ left: b.offsetLeft - n.clientWidth / 2 + b.offsetWidth / 2, behavior: L.motion ? 'smooth' : 'auto' });
   });
   $('#q').addEventListener('input', function () { st.q = this.value; if (st.q && st.cat) { st.cat = ''; cats(); } draw(); });
   $('#ing').addEventListener('change', function () { st.ing = this.value; draw(true); });
-  $('#onlyprice').addEventListener('change', function () { st.onlyPrice = this.checked; draw(true); });
   $$('input[name=view]').forEach(function (i) { i.addEventListener('change', function () { st.view = this.value; draw(true); toTop(); }); });
-  function reset() { st.q = st.cat = st.ing = ''; st.onlyPrice = false; $('#q').value = ''; $('#ing').value = ''; $('#onlyprice').checked = false; cats(); draw(true); $('#q').focus(); }
+  function reset() { st.q = st.cat = st.ing = ''; $('#q').value = ''; $('#ing').value = ''; cats(); draw(true); $('#q').focus(); }
 
   var cur = null;
   function detail() {
@@ -35,12 +34,12 @@
       (d.description[l] ? '<p class="lead">' + e(d.description[l]) + '</p>' : '') + '<p class="dish__p">' + (d.price != null ? R.price(d.price, l) : e(t('menu.noprice'))) + '</p>' +
       (d.ingredients.length ? '<h3>' + e(t('dish.ingredients')) + '</h3><ul class="tags">' + d.ingredients.map(function (i) { return '<li>' + e(M.ingredients[i][LI[l]]) + '</li>'; }).join('') + '</ul>' : '') +
       '<div class="two"><div><h3>' + e(t('dish.allergens')) + '</h3>' + list(d.allergens, window.LBN_I18N[l]._allergens) + '</div><div><h3>' + e(t('dish.additives')) + '</h3>' + list(d.additives, window.LBN_I18N[l]._additives) + '</div></div>' +
-      '<p class="src">' + e(t(card ? 'dish.src.card' : 'dish.src.reported')) + '</p>' +
-      (card && C.takeaway.enabled ? '<button class="btn red wide" type="button" data-add="' + d.id + '" data-close>' + R.icon('plus') + '<span>' + e(t('dish.add')) + '</span></button>' : '') + '</div>';
+      (card ? '<div class="src"></div>' : '<p class="src">' + e(t('dish.src.promo')) + '</p>') +
+      (card && d.price !== null && C.takeaway.enabled ? '<button class="btn red wide" type="button" data-add="' + d.id + '" data-close>' + R.icon('plus') + '<span>' + e(t('dish.add')) + '</span></button>' : '') + '</div>';
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-dish]'); if (b) { cur = b.getAttribute('data-dish'); detail(); $('#d-dish').classList.toggle('noimg', !L.dish(cur).image); L.openDlg('d-dish'); $('#d-dish').scrollTop = 0; }
+    var b = e.target.closest('[data-dish]'); if (b) { cur = b.getAttribute('data-dish'); detail(); $('#d-dish').classList.toggle('noimg', !L.dish(cur).image); L.openDlg('d-dish', b); $('#d-dish').scrollTop = 0; }
     if (e.target.closest('[data-reset]')) reset();
   });
-  L.onLang(function () { cats(); ings(); draw(); detail(); });
+  L.onLang(function () { cats(); ings(); if (L.fresh) $('#count').textContent = L.t('menu.count', { n: M.dishes.length }); else draw(); detail(); });
 })();

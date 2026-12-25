@@ -15,11 +15,11 @@ const js = `window.LBN_IMG=${JSON.stringify(IMGMIN)};window.LBN_GAL=${JSON.strin
 const sha = s => "'sha256-" + crypto.createHash('sha256').update(s, 'utf8').digest('base64') + "'";
 const dom = C.production.domain || 'https://example.invalid';
 function ld(l) { const days = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday', 0: 'Sunday' }, c = C.contact;
-  return JSON.stringify({ '@context': 'https://schema.org', '@type': 'Restaurant', name: c.name, servesCuisine: ['Neapolitan', 'Italian', 'Pizza'], telephone: c.phone, address: { '@type': 'PostalAddress', streetAddress: c.street, postalCode: c.postalCode, addressLocality: c.city, addressRegion: 'Baden-Württemberg', addressCountry: c.country }, openingHoursSpecification: Object.entries(C.hours.week).filter(([, h]) => h).map(([d, h]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: days[d], opens: h[0], closes: h[1] })), ...(PROD && C.production.domain ? { url: dom + (l === 'de' ? '/' : `/${l}/`) } : {}) }).replace(/</g, '\\u003c'); }
+  return JSON.stringify({ '@context': 'https://schema.org', '@type': 'Restaurant', name: c.name, servesCuisine: ['Neapolitan', 'Italian', 'Pizza'], telephone: c.phone, ...(c.email ? { email: c.email } : {}), priceRange: '€€', address: { '@type': 'PostalAddress', streetAddress: c.street, postalCode: c.postalCode, addressLocality: c.city, addressRegion: 'Baden-Württemberg', addressCountry: c.country }, openingHoursSpecification: Object.entries(C.hours.week).filter(([, h]) => h).map(([d, h]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: days[d], opens: h[0], closes: h[1] })), ...(PROD && C.production.domain ? { url: dom + (l === 'de' ? '/' : `/${l}/`) } : {}) }).replace(/</g, '\\u003c'); }
 function head(l, o) { const t = D[l], e = R.esc, b = o.base, og = { de: 'de_DE', it: 'it_IT', en: 'en_GB' };
-  const csp = `default-src 'none'; script-src ${o.scriptSrc}; style-src ${o.styleSrc}; img-src ${o.imgSrc}; font-src ${o.fontSrc}; connect-src 'none'; form-action 'none'; base-uri 'none'`;
+  const csp = `default-src 'none'; script-src ${o.scriptSrc}; style-src ${o.styleSrc}; img-src ${o.imgSrc}; font-src ${o.fontSrc}; connect-src ${PROD ? "'self'" : "'none'"}; form-action 'none'; base-uri 'none'`;
   return `<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <title>${e(t['meta.title'])}</title>
 <meta name="description" content="${e(t['meta.desc'])}">
@@ -42,9 +42,9 @@ const wr = (f, s) => { f = path.join(OUT, f); fs.mkdirSync(path.dirname(f), { re
 wr('assets/css/style.css', css); wr('assets/js/app.js', js);
 const linked = b => ({ base: b, scriptSrc: `'self' file: ${sha(BOOT)}`, styleSrc: `'self' 'unsafe-inline' file:`, imgSrc: `'self' data: file:`, fontSrc: `'self' file:`,
   icon: `<link rel="icon" href="${b}assets/icons/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="${b}assets/icons/favicon-32.png" sizes="32x32">\n<link rel="apple-touch-icon" href="${b}assets/icons/apple-touch-icon.png">`,
-  preload: (PROD ? `<link rel="preload" href="${b}assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>\n` : '') + `<link rel="preload" as="image" imagesrcset="${IMG.disco.sizes.map(s => `${b}assets/images/${s[0]} ${s[1]}w`).join(', ')}" imagesizes="(min-width:900px) min(80vh,54vw), 100vw" fetchpriority="high">`,
-  css: `<link rel="stylesheet" href="${b}assets/css/style.css">`,
-  scripts: `<script src="${b}configuration/site.config.js"></script>\n<script src="${b}configuration/menu.js"></script>\n<script>window.LBN_BASE=${JSON.stringify(b)};window.LBN_URLS=${JSON.stringify(PROD)}</script>\n<script src="${b}assets/js/app.js"></script>` });
+  preload: (PROD ? `<link rel="preload" href="${b}assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>\n` : '') + `<link rel="preload" as="image" imagesrcset="${IMG.disco.sizes.map(s => `${b}assets/images/${s[0]} ${s[1]}w`).join(', ')}" imagesizes="(min-width:900px) min(74vh,50vw), min(86vw,46vh)" fetchpriority="high">`,
+  css: PROD ? `<style>${css.replaceAll('../fonts/', b + 'assets/fonts/')}</style>` : `<link rel="stylesheet" href="${b}assets/css/style.css">`,
+  scripts: `<script defer src="${b}configuration/site.config.js"></script>\n<script defer src="${b}configuration/menu.js"></script>\n<script>window.LBN_BASE=${JSON.stringify(b)};window.LBN_URLS=${JSON.stringify(PROD)}</script>\n<script defer src="${b}assets/js/app.js"></script>` });
 if (PROD) {
   for (const f of ['configuration/site.config.js', 'configuration/menu.js']) wr(f, rd(f).replace(/demo:\s*true/, 'demo: true'));
   for (const d of ['images', 'fonts', 'icons']) fs.cpSync(path.join(ROOT, 'assets', d), path.join(OUT, 'assets', d), { recursive: true });

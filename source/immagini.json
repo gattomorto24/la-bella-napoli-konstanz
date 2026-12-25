@@ -415,5 +415,190 @@
   ],
   "colore": "#7b90a9",
   "originale": "commons-ueberlingen.jpg"
+ },
+ "suppe": {
+  "tipo": "haus",
+  "sizes": [
+   [
+    "suppe-1100.webp",
+    1100,
+    1375
+   ],
+   [
+    "suppe-640.webp",
+    640,
+    800
+   ]
+  ],
+  "colore": "#af8165",
+  "originale": "n01-suppe.jpg"
+ },
+ "fritto-mare": {
+  "tipo": "haus",
+  "sizes": [
+   [
+    "fritto-mare-607.webp",
+    607,
+    496
+   ]
+  ],
+  "colore": "#b98c5e",
+  "originale": "n02-fritto-mare.jpg"
+ },
+ "panuozzo-karte": {
+  "tipo": "gast",
+  "sizes": [
+   [
+    "panuozzo-karte-1200.webp",
+    1200,
+    1508
+   ],
+   [
+    "panuozzo-karte-800.webp",
+    800,
+    1005
+   ],
+   [
+    "panuozzo-karte-480.webp",
+    480,
+    603
+   ]
+  ],
+  "colore": "#8f8675",
+  "originale": "n04-panuozzo-karte.jpg"
+ },
+ "antipasto-chef": {
+  "tipo": "haus",
+  "sizes": [
+   [
+    "antipasto-chef-1250.webp",
+    1250,
+    711
+   ],
+   [
+    "antipasto-chef-800.webp",
+    800,
+    455
+   ],
+   [
+    "antipasto-chef-480.webp",
+    480,
+    273
+   ]
+  ],
+  "colore": "#8e5b44",
+  "originale": "n05-antipasto-chef.jpg"
+ },
+ "genovese": {
+  "tipo": "haus",
+  "sizes": [
+   [
+    "genovese-725.webp",
+    725,
+    558
+   ],
+   [
+    "genovese-480.webp",
+    480,
+    369
+   ]
+  ],
+  "colore": "#937b5d",
+  "originale": "n06-genovese.jpg"
+ },
+ "tonno": {
+  "tipo": "haus",
+  "sizes": [
+   [
+    "tonno-1250.webp",
+    1250,
+    716
+   ],
+   [
+    "tonno-800.webp",
+    800,
+    458
+   ],
+   [
+    "tonno-480.webp",
+    480,
+    275
+   ]
+  ],
+  "colore": "#9a7951",
+  "originale": "n07-tonno.jpg"
+ },
+ "lasagne": {
+  "tipo": "haus",
+  "sizes": [
+   [
+    "lasagne-731.webp",
+    731,
+    564
+   ],
+   [
+    "lasagne-480.webp",
+    480,
+    370
+   ]
+  ],
+  "colore": "#895f41",
+  "originale": "n08-lasagne.jpg"
+ },
+ "friarielli": {
+  "tipo": "haus",
+  "sizes": [
+   [
+    "friarielli-1160.webp",
+    1160,
+    850
+   ],
+   [
+    "friarielli-800.webp",
+    800,
+    586
+   ],
+   [
+    "friarielli-480.webp",
+    480,
+    352
+   ]
+  ],
+  "colore": "#735a3b",
+  "originale": "n09-friarielli.jpg"
+ },
+ "bolognese": {
+  "tipo": "haus",
+  "sizes": [
+   [
+    "bolognese-735.webp",
+    735,
+    558
+   ],
+   [
+    "bolognese-480.webp",
+    480,
+    364
+   ]
+  ],
+  "colore": "#94664b",
+  "originale": "n10-bolognese.jpg"
+ },
+ "frutti-mare": {
+  "tipo": "haus",
+  "sizes": [
+   [
+    "frutti-mare-725.webp",
+    725,
+    568
+   ],
+   [
+    "frutti-mare-480.webp",
+    480,
+    376
+   ]
+  ],
+  "colore": "#9f7e5f",
+  "originale": "n11-frutti-mare.jpg"
  }
 }

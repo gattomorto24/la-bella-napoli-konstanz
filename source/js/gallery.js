@@ -11,7 +11,7 @@
     box.className = dir ? (dir > 0 ? 'from-r' : 'from-l') : '';
   }
   function go(n) { cur = set[(set.indexOf(cur) + n + set.length) % set.length]; show(n); }
-  $('#mas').addEventListener('click', function (e) { var b = e.target.closest('[data-shot]'); if (b) { cur = +b.getAttribute('data-shot'); show(); L.openDlg('d-shot'); } });
+  $('#mas').addEventListener('click', function (e) { var b = e.target.closest('[data-shot]'); if (b) { cur = +b.getAttribute('data-shot'); show(); L.openDlg('d-shot', b); } });
   $('.prev', dlg).addEventListener('click', function () { go(-1); }); $('.next', dlg).addEventListener('click', function () { go(1); });
   dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } });
   var x0 = null, y0 = 0; dlg.addEventListener('pointerdown', function (e) { if (!e.target.closest('button')) { x0 = e.clientX; y0 = e.clientY; } });
