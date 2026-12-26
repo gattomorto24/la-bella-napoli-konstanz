@@ -1,0 +1,22 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "bella-napoli-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "vars": {
+    "ALLOWED_ORIGINS": "https://labella-napoli.eu",
+    "PUBLIC_BOOKING_ENABLED": "false",
+    "SESSION_HOURS": "8",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bella-napoli-db",
+      "database_id": "REPLACE_WITH_EXISTING_DATABASE_ID",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "triggers": { "crons": ["17 3 * * *"] },
+  "observability": { "enabled": false },
+}

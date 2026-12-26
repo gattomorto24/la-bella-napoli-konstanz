@@ -1,5 +1,7 @@
 # La Bella Napoli — contratto frontend / Cloudflare
 
+> Aggiornamento integrazione: il frontend ora usa MODE production e l’URL Worker comunicato `https://bella-napoli-api.stranoanto79.workers.dev`. Le prenotazioni pubbliche restano disabilitate. Il backend completo e la migrazione sono in `cloudflare/`; leggere [DEPLOY.md](cloudflare/DEPLOY.md) per pubblicarli sul Worker esistente e collegare `api.labella-napoli.eu`, necessario per i cookie Strict. Verificati localmente Worker/D1 e browser; le risposte remote non sono state verificabili per il blocco di rete dell’ambiente. La configurazione/presenza del Worker preliminare è stata comunicata dal proprietario, non certificata da questi test.
+
 ## Architettura e avvio
 
 Il sito resta HTML/CSS/JavaScript senza dipendenze runtime. `source/build.mjs` genera il sito pubblico e la versione standalone; `/gestione/index.html` è una pagina statica autonoma con moduli ES, compatibile con GitHub Pages senza rewrite. Il CNAME esistente è `labella-napoli.eu`; `.nojekyll` è presente. Non è stato aggiunto alcun workflow di pubblicazione: usare l'attuale sorgente Pages. Il branch di sviluppo è `feature/gestionale`; questo lavoro non pubblica il gestionale.
@@ -14,7 +16,7 @@ Il sito resta HTML/CSS/JavaScript senza dipendenze runtime. `source/build.mjs` g
 - `gestione/assets/css/app.css`: tema chiaro/scuro, desktop/tablet/mobile, font e logo esistenti.
 - `source/js/reserve.js`: calendario e riepilogo originali, disponibilità e invio reale solo con abilitazione esplicita.
 
-Node >=20. Nessun pacchetto per build o utilizzo. Da root:
+Node >=20 per il generatore, >=22.19 per i test Worker/D1. Nessun pacchetto runtime per il frontend. Da root:
 
 ```sh
 node source/build.mjs
@@ -58,7 +60,7 @@ Date `YYYY-MM-DD` e orari `HH:mm` rappresentano orari civili Europe/Berlin, non 
 | GET | /v1/auth/session | nessuna | `{success:true, csrfToken:string}` |
 | POST | /v1/auth/logout | nessuna | `{success:true}` + scadenza cookie |
 
-Il server verifica ogni endpoint /v1/admin. Il codice non viene memorizzato; il campo viene svuotato anche in errore. Il PIN reale risiede esclusivamente nel backend. Le richieste autenticate usano `credentials: include`. Cookie di sessione HttpOnly, Secure, Path=/, preferibilmente host-only, con durata e revoca server. Se same-site usare SameSite=Lax o Strict secondo il flusso. Con dominio workers.dev cross-site può servire SameSite=None; browser che bloccano cookie di terze parti possono impedirne l'uso. Preferire `api.labella-napoli.eu` o un proxy same-origin. Da concordare e verificare prima del rilascio.
+Il server verifica ogni endpoint /v1/admin. Dopo login il client verifica nuovamente /session per accertare la ricezione del cookie. Il codice non viene memorizzato; il campo viene svuotato anche in errore. Il PIN reale risiede esclusivamente nel backend. Le richieste autenticate usano `credentials: include`. Cookie di sessione HttpOnly, Secure, Path=/, preferibilmente host-only, con durata e revoca server. Se same-site usare SameSite=Lax o Strict secondo il flusso. Con dominio workers.dev cross-site può servire SameSite=None; browser che bloccano cookie di terze parti possono impedirne l'uso. Preferire `api.labella-napoli.eu` o un proxy same-origin. Da concordare e verificare prima del rilascio.
 
 Il CSRF token restituito da login/session resta in memoria ed è inviato con `X-CSRF-Token` su ogni mutazione autenticata, incluso logout. Senza token la mutazione è rifiutata dal client. Il server deve validarlo e verificare Origin/Referer, soprattutto per login. Token assente nella risposta login/session è errore di contratto. Nessun bearer token, credenziale o dato di prenotazione in storage browser.
 
@@ -66,7 +68,7 @@ CORS amministrativo: consentire solo `https://labella-napoli.eu` (ed eventuali o
 
 ## Prenotazioni
 
-Stati: pending, confirmed, seated, completed, cancelled, no_show. Le transizioni ammissibili sono autorità backend. La cancellazione è un PATCH a cancelled, distinto dalla cancellazione fisica. Il frontend non espone eliminazione definitiva; conservazione/anonimizzazione da concordare col titolare.
+Stati: pending, confirmed, seated, completed, cancelled, no_show. Le transizioni ammissibili sono autorità backend. La cancellazione è un PATCH a cancelled, distinto dalla cancellazione fisica. Il frontend non espone eliminazione definitiva con un pulsante generico. Il Worker aggiunge DELETE autenticato con versione e riferimento espliciti, documentato in DEPLOY.md; conservazione da concordare col titolare.
 
 POST /v1/reservations (pubblico):
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CDNc0CbXj5Vxkw5lJHXouAq9BWIIE2b2SwmgmROKs7M=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0DHgwahYQSuN66ndAh6tBNWkD7sZKprewotporBYUv4=' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://bella-napoli-api.stranoanto79.workers.dev; form-action 'none'; base-uri 'none'">
 <title>La Bella Napoli | Neapolitanische Pizzeria in Konstanz-Dettingen</title>
 <meta name="description" content="Neapolitanische Pizza, Pizza Fritta, Panuozzi und Pasta in Konstanz-Dettingen am Bodensee. Speisekarte, Öffnungszeiten und Anfahrt: Moosweg 15.">
 <meta name="robots" content="noindex, nofollow">
@@ -404,7 +404,8 @@ window.LBN_CONFIG = {
   /* true = proposta dimostrativa: avvisi visibili e nessun invio. */
   demo: true,
 
-  api: { API_BASE_URL: "", MODE: "demo", TIMEZONE: "Europe/Berlin",
+  // Prima dell’uso autenticato: collegare il custom domain e usare https://api.labella-napoli.eu.
+  api: { API_BASE_URL: "https://bella-napoli-api.stranoanto79.workers.dev", MODE: "production", TIMEZONE: "Europe/Berlin",
     REFRESH_INTERVAL_MS: 15000, TIMEOUT_MS: 12000, PUBLIC_BOOKING_ENABLED: false },
 
   contact: {
@@ -684,6 +685,13 @@ window.LBN_IMG={"bruschetta":{"sizes":[["bruschetta-1400.webp",1400,1548],["brus
       });
       if (!data.csrfToken) throw new ApiError("response");
       this.csrf = data.csrfToken;
+      try {
+        await this.session();
+      } catch (error) {
+        this.csrf = "";
+        if (error.status === 401) throw new ApiError("cookies", 401);
+        throw error;
+      }
       return data;
     }
     async session() {
@@ -703,6 +711,9 @@ window.LBN_IMG={"bruschetta":{"sizes":[["bruschetta-1400.webp",1400,1548],["brus
         key,
         admin: true,
       });
+    }
+    health() {
+      return this.request("/v1/health");
     }
     availability(date, partySize) {
       return this.request(

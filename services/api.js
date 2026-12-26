@@ -85,6 +85,13 @@
       });
       if (!data.csrfToken) throw new ApiError("response");
       this.csrf = data.csrfToken;
+      try {
+        await this.session();
+      } catch (error) {
+        this.csrf = "";
+        if (error.status === 401) throw new ApiError("cookies", 401);
+        throw error;
+      }
       return data;
     }
     async session() {
@@ -104,6 +111,9 @@
         key,
         admin: true,
       });
+    }
+    health() {
+      return this.request("/v1/health");
     }
     availability(date, partySize) {
       return this.request(

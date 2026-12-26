@@ -86,6 +86,13 @@ window.LBN_IMG={"bruschetta":{"sizes":[["bruschetta-1400.webp",1400,1548],["brus
       });
       if (!data.csrfToken) throw new ApiError("response");
       this.csrf = data.csrfToken;
+      try {
+        await this.session();
+      } catch (error) {
+        this.csrf = "";
+        if (error.status === 401) throw new ApiError("cookies", 401);
+        throw error;
+      }
       return data;
     }
     async session() {
@@ -105,6 +112,9 @@ window.LBN_IMG={"bruschetta":{"sizes":[["bruschetta-1400.webp",1400,1548],["brus
         key,
         admin: true,
       });
+    }
+    health() {
+      return this.request("/v1/health");
     }
     availability(date, partySize) {
       return this.request(

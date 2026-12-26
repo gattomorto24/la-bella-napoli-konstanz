@@ -10,6 +10,13 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
+await page.route("**/configuration/site.config.js", async (route) => {
+  const r = await route.fetch();
+  await route.fulfill({
+    response: r,
+    body: (await r.text()).replace(/MODE: "production"/, 'MODE: "demo"'),
+  });
+});
 await page.goto("http://127.0.0.1:3000/gestione/");
 await page.getByRole("button", { name: "Demo öffnen" }).click();
 await page.waitForFunction(() =>
@@ -144,7 +151,10 @@ await live.route("**/configuration/site.config.js", async (route) => {
   let text = await response.text();
   text = text
     .replace('MODE: "demo"', 'MODE: "production"')
-    .replace('API_BASE_URL: ""', 'API_BASE_URL: "https://api.example.test"')
+    .replace(
+      /API_BASE_URL: "[^"]*"/,
+      'API_BASE_URL: "https://api.example.test"',
+    )
     .replace("PUBLIC_BOOKING_ENABLED: false", "PUBLIC_BOOKING_ENABLED: true")
     .replace("demo: true", "demo: false");
   await route.fulfill({ response, body: text });

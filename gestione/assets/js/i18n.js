@@ -1,5 +1,26 @@
 // Same convention as the public site: [German, Italian, English].
 export const D = {
+  cookies: [
+    "Sitzungscookie nicht verfügbar. Verwenden Sie die API auf api.labella-napoli.eu.",
+    "Cookie di sessione non disponibile. Usa l’API su api.labella-napoli.eu.",
+    "Session cookie unavailable. Use the API at api.labella-napoli.eu.",
+  ],
+  domainHint: [
+    "Für sichere Sitzungscookies muss die API-Domain api.labella-napoli.eu eingerichtet werden. workers.dev eignet sich nur für technische Tests.",
+    "Per i cookie di sessione occorre collegare api.labella-napoli.eu. workers.dev è adatto solo ai test tecnici.",
+    "Session cookies require api.labella-napoli.eu to be connected. workers.dev is suitable for technical tests only.",
+  ],
+  health: [
+    "API-Verbindung prüfen",
+    "Verifica connessione API",
+    "Check API connection",
+  ],
+  bookingDisabled: [
+    "Öffentliche Reservierungen deaktiviert",
+    "Prenotazioni pubbliche disabilitate",
+    "Public bookings disabled",
+  ],
+
   title: [
     "Restaurantverwaltung",
     "Gestione ristorante",

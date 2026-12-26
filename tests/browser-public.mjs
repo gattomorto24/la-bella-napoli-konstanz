@@ -14,7 +14,7 @@ await p.route("**/configuration/site.config.js", async (route) => {
   let s = await r.text();
   s = s
     .replace('MODE: "demo"', 'MODE: "production"')
-    .replace('API_BASE_URL: ""', 'API_BASE_URL: "http://127.0.0.1:3000"')
+    .replace(/API_BASE_URL: "[^"]*"/, 'API_BASE_URL: "http://127.0.0.1:3000"')
     .replace("PUBLIC_BOOKING_ENABLED: false", "PUBLIC_BOOKING_ENABLED: true")
     .replace("demo: true", "demo: false");
   await route.fulfill({ response: r, body: s });
@@ -24,7 +24,7 @@ await p.route("http://127.0.0.1:3000/", async (route) => {
   const r = await route.fetch();
   await route.fulfill({
     response: r,
-    body: (await r.text()).replace("connect-src 'none'", "connect-src 'self'"),
+    body: (await r.text()).replace(/connect-src [^;]+/, "connect-src 'self'"),
   });
 });
 await p.route("**/v1/availability?*", (route) =>

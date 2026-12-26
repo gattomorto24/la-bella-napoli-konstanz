@@ -127,7 +127,7 @@ function login() {
   syncTime = "";
   connection = "loading";
   document.documentElement.lang = lang;
-  root.innerHTML = `<div class="login"><div class="login-art"><img src="../assets/logos/logo-principale-chiaro.svg" alt="La Bella Napoli"><p>KONSTANZ · DETTINGEN</p><h1>${tr("service")}</h1></div><div class="login-form"><form id="login"><p class="eyebrow">LA BELLA NAPOLI</p><h1>${tr("title")}</h1>${preferences()}${demo ? `<p class="alert">${tr("demo")}</p>` : `<label>${tr("code")}<input name="code" type="password" required maxlength="128" autocomplete="current-password"></label>${button("show", "show")}`}<p class="error" role="alert">${esc(loginError)}</p><button class="primary" type="submit">${tr(demo ? "enterDemo" : "login")}</button></form></div></div>`;
+  root.innerHTML = `<div class="login"><div class="login-art"><img src="../assets/logos/logo-principale-chiaro.svg" alt="La Bella Napoli"><p>KONSTANZ · DETTINGEN</p><h1>${tr("service")}</h1></div><div class="login-form"><form id="login"><p class="eyebrow">LA BELLA NAPOLI</p><h1>${tr("title")}</h1>${preferences()}${demo ? `<p class="alert">${tr("demo")}</p>` : `<label>${tr("code")}<input name="code" type="password" required maxlength="128" autocomplete="current-password"></label>${button("show", "show")}`}${!demo && new URL(CONFIG.API_BASE_URL || location.origin).hostname.endsWith(".workers.dev") ? `<p class="alert">${tr("domainHint")}</p>` : ""}${!demo ? button("health", "health") : ""}<p class="error" role="alert">${esc(loginError)}</p><button class="primary" type="submit">${tr(demo ? "enterDemo" : "login")}</button></form></div></div>`;
 }
 function selected() {
   return reservations.filter((r) => r.date === date);
@@ -538,6 +538,18 @@ document.addEventListener("click", async (ev) => {
   }
   const a = n.dataset.action;
   if (!a) return;
+  if (a === "health") {
+    n.disabled = true;
+    try {
+      const result = await api.health();
+      toast(result.publicBookingEnabled ? "online" : "bookingDisabled");
+    } catch (e) {
+      toast(e.code || "server");
+    } finally {
+      n.disabled = false;
+    }
+    return;
+  }
   if (a === "theme") {
     document.documentElement.classList.toggle("dark");
     try {
@@ -669,7 +681,13 @@ document.addEventListener("submit", async (ev) => {
       shell();
       await sync();
     } catch (e) {
-      loginError = t(e.status === 401 ? "wrongCode" : e.code || "server");
+      loginError = t(
+        e.code === "cookies"
+          ? "cookies"
+          : e.status === 401
+            ? "wrongCode"
+            : e.code || "server",
+      );
       const input = f.elements.code;
       if (input) input.value = "";
       f.querySelector(".error").textContent = loginError;
