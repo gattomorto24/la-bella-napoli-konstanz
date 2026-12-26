@@ -17,6 +17,11 @@ await page.route("**/configuration/site.config.js", async (route) => {
     body: (await r.text()).replace(/MODE: "production"/, 'MODE: "demo"'),
   });
 });
+// The public /gestione/ only redirects to the Worker; the dashboard page itself is a fixture.
+const dashboard = fs.readFileSync("tests/fixtures/gestione.html", "utf8");
+const serveDashboard = (route) =>
+  route.fulfill({ contentType: "text/html", body: dashboard });
+await page.route("**/gestione/", serveDashboard);
 await page.goto("http://127.0.0.1:3000/gestione/");
 await page.getByRole("button", { name: "Demo öffnen" }).click();
 await page.waitForFunction(() =>
@@ -166,6 +171,7 @@ await live.route("https://api.example.test/**", (route) =>
     body: JSON.stringify({ success: false, error: { code: "unauthorized" } }),
   }),
 );
+await live.route("**/gestione/", serveDashboard);
 await live.goto("http://127.0.0.1:3000/gestione/");
 await live.locator("[name=code]").fill("fictional-test-input");
 await live.locator("#login button.primary").click();
@@ -200,15 +206,13 @@ await page
   .locator("#cal button[data-d]:not([aria-disabled=true])")
   .first()
   .click();
-await page.locator("#r-time").selectOption({ index: 1 });
+// Without a live backend the form never simulates a booking.
+assert.match(await page.locator("#time-h").innerText(), /non sono al momento attive/);
+assert.equal(await page.locator("#r-time").isDisabled(), true);
 await page.locator("#r-name").fill("Demo Public");
 await page.locator("#r-tel").fill("+49 000 000000");
 await page.locator("#res-form button[type=submit]").click();
-await page.locator("[data-r=send]").click();
-assert.match(
-  await page.locator("#res-sum").innerText(),
-  /Nessuna prenotazione è stata inviata/,
-);
+assert.equal(await page.locator("#res-sum").isHidden(), true);
 await page.screenshot({ path: "test-results/public.png" });
 assert.deepEqual(errors, []);
 console.log(

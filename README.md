@@ -38,7 +38,7 @@ HTML, CSS e JavaScript senza framework. Nessun cookie, tracciamento, mappa incor
 
 ## Gestionale (sviluppo)
 
-`/gestione/` è l'area frontend del personale, collegata alla modalità API reale. L’URL workers.dev è configurato per i test tecnici; i cookie Strict richiedono il dominio api.labella-napoli.eu. La ricezione delle prenotazioni pubbliche è disabilitata. Aprirla via HTTP, per esempio con `python3 -m http.server 3000`. La demo rimane disponibile solo impostando esplicitamente MODE demo in un ambiente di sviluppo. Per contratto API, configurazione, test e collegamento Cloudflare vedere [CLOUDFLARE_INTEGRATION.md](CLOUDFLARE_INTEGRATION.md).
+`/gestione/` è l'area frontend del personale, collegata alla modalità API reale. L’URL workers.dev è configurato per i test tecnici; i cookie Strict richiedono il dominio api.labella-napoli.eu. Il modulo pubblico invia richieste reali quando PUBLIC_BOOKING_ENABLED è true nel Worker. Aprirla via HTTP, per esempio con `python3 -m http.server 3000`. La demo rimane disponibile solo impostando esplicitamente MODE demo in un ambiente di sviluppo. Per contratto API, configurazione, test e collegamento Cloudflare vedere [CLOUDFLARE_INTEGRATION.md](CLOUDFLARE_INTEGRATION.md).
 
 I pacchetti npm sono esclusivamente strumenti di test: `npm ci`, `npm test`; con server locale attivo, `npm run test:browser`. Non servono per usare il sito o rigenerarlo.
 

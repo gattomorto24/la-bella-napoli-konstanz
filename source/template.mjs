@@ -117,7 +117,7 @@ ${C.terrace.enabled ? `<section class="terr" aria-labelledby="terr-h"><div class
 </div></section>
 
 <section class="res" id="table" aria-labelledby="res-h"><div class="wrap res__g">
-  <div class="res__t"><p class="kick" ${k('res.kicker')}</p><h2 id="res-h" ${k('res.title')}</h2><p ${k('res.text')}</p><p class="res__demo" ${k('res.demo')}</p><p class="res__tel"><span ${k('res.phone')}</span> <a href="${tel}">${C.contact.phoneDisplay}</a></p></div>
+  <div class="res__t"><p class="kick" ${k('res.kicker')}</p><h2 id="res-h" ${k('res.title')}</h2><p ${k('res.text')}</p><p class="res__demo" ${k('res.live.hint')}</p><p class="res__tel"><span ${k('res.phone')}</span> <a href="${tel}">${C.contact.phoneDisplay}</a></p></div>
   <div class="card" id="res-card">
     <form id="res-form" novalidate>
       <p class="sumerr" id="res-err" role="alert" tabindex="-1" hidden></p>

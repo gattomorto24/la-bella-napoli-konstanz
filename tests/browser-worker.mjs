@@ -68,7 +68,13 @@ try {
         (url.pathname.endsWith("/") ? "index.html" : "");
     if (rel.includes("..")) return route.abort();
     try {
-      let content = await fs.readFile(path.join(process.cwd(), rel));
+      // The public /gestione/ only redirects to the Worker; the dashboard page itself is a fixture.
+      let content = await fs.readFile(
+        path.join(
+          process.cwd(),
+          rel === "gestione/index.html" ? "tests/fixtures/gestione.html" : rel,
+        ),
+      );
       if (rel === "configuration/site.config.js")
         content = Buffer.from(
           content

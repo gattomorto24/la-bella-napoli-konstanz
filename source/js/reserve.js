@@ -1,10 +1,11 @@
-/* Richiesta tavolo dimostrativa: nessun invio, nessun salvataggio */
+/* Richiesta tavolo: invio al backend, ricevuta solo dopo il salvataggio confermato dal server */
 (function () {
   var L = window.LBN, R = window.LBN_R, C = window.LBN_CONFIG, $ = L.$, $$ = L.$$, X = C.reservation, e = R.esc;
   if (!X.enabled) { $('#table').hidden = true; return; }
   var form = $('#res-form'), sum = $('#res-sum'), cal = $('#cal'), st = { date: '', guests: 2, month: L.now().date.slice(0, 7), focus: '', step: 'form' }, errs = {};
   var api = new window.LBN_API.Api(C.api), sending = false, requestKey = '', requestFingerprint = '', receipt = null, availabilityEpoch = 0;
   var live = function () { return C.api.MODE === 'production' && C.api.PUBLIC_BOOKING_ENABLED && !C.demo; };
+  var off = function (sel, n) { sel.disabled = true; sel.value = ''; n.hidden = false; n.textContent = L.t('res.live.off'); };
   var last = function () { return L.addDays(L.now().date, X.maxDaysAhead); };
   var ok = function (d) { return d <= last() && L.usable(d, X.stepMinutes); };
   function shift(m, n) { var a = m.split('-'), d = new Date(Date.UTC(+a[0], a[1] - 1 + n, 1)); return L.iso(d).slice(0, 7); }
@@ -25,11 +26,14 @@
   async function times() {
     L.fillTimes($('#r-time'), st.date, X.stepMinutes); var h = st.date && L.open(st.date), n = $('#time-h'); n.hidden = !h; if (h) n.textContent = L.t('res.time.hint', { a: h[0], b: h[1] });
     var epoch = ++availabilityEpoch;
-    if (!live() || !st.date) return;
-    var sel = $('#r-time'), previous = sel.value; sel.disabled = true;
+    var sel = $('#r-time'), previous = sel.value;
+    if (!st.date) return;
+    if (!live()) { off(sel, n); return; }
+    sel.disabled = true;
     try {
       var response = await api.availability(st.date, st.guests);
       if (epoch !== availabilityEpoch) return;
+      if (response.publicBookingEnabled === false) { off(sel, n); return; }
       if (!Array.isArray(response.slots)) throw new window.LBN_API.ApiError('response');
       var allowed = response.slots.filter(function (slot) { return slot.available === true; }).map(function (slot) { return slot.time; });
       Array.from(sel.options).forEach(function (option) { if (option.value && allowed.indexOf(option.value) < 0) option.remove(); });
@@ -79,15 +83,16 @@
   }
   function render(focus) {
     form.hidden = st.step !== 'form'; sum.hidden = st.step === 'form';
-    if (st.step === 'sum') sum.innerHTML = '<h3>' + e(L.t('res.sum')) + '</h3>' + rows() + '<p class="hint">' + e(L.t(live() ? 'res.live.hint' : 'res.demo')) + '</p><div class="cta"><button class="btn red" type="button" data-r="send">' + e(L.t(live() ? 'res.live.send' : 'res.send')) + '</button><button class="btn line" type="button" data-r="edit">' + e(L.t('res.edit')) + '</button></div>';
-    if (st.step === 'done') sum.innerHTML = '<span class="ok">' + R.icon('check') + '</span><h3>' + e(L.t(receipt ? 'res.live.title' : 'res.done.title')) + '</h3><p class="final" role="status">' + e(L.t(receipt ? (receipt.status === 'confirmed' ? 'res.live.confirmed' : 'res.live.pending') : 'res.done')) + (receipt ? ' · ' + e(receipt.reference) : '') + '</p>' + rows() + '<div class="cta"><button class="btn line" type="button" data-r="new">' + e(L.t('res.again')) + '</button></div>';
+    if (st.step === 'sum') sum.innerHTML = '<h3>' + e(L.t('res.sum')) + '</h3>' + rows() + '<p class="hint">' + e(L.t('res.live.hint')) + '</p><div class="cta"><button class="btn red" type="button" data-r="send">' + e(L.t('res.live.send')) + '</button><button class="btn line" type="button" data-r="edit">' + e(L.t('res.edit')) + '</button></div>';
+    if (st.step === 'done' && receipt) sum.innerHTML = '<span class="ok">' + R.icon('check') + '</span><h3>' + e(L.t('res.live.title')) + '</h3><p class="final" role="status">' + e(L.t(receipt.status === 'confirmed' ? 'res.live.confirmed' : 'res.live.pending')) + ' · ' + e(receipt.reference) + '</p>' + rows() + '<div class="cta"><button class="btn line" type="button" data-r="new">' + e(L.t('res.again')) + '</button></div>';
     if (focus) { (st.step === 'form' ? $('#r-time') : sum).focus({ preventScroll: true }); $('#res-card').scrollIntoView({ block: 'start', behavior: L.motion ? 'smooth' : 'auto' }); }
   }
   sum.addEventListener('click', async function (ev) {
     var b = ev.target.closest('[data-r]'); if (!b) return; var a = b.getAttribute('data-r');
     if (sending) return;
     if (a === 'edit') st.step = 'form';
-    if (a === 'send' && live()) {
+    if (a === 'send') {
+      if (!live()) return;
       var seatValue = form.querySelector('input[name=seat]:checked');
       var payload = { customer: { name: val('name'), phone: val('tel'), email: val('email') || null }, date: st.date, time: val('time'), partySize: st.guests, seatingPreference: !seatValue ? 'any' : seatValue.value === 'inside' ? 'indoor' : seatValue.value, notes: val('notes'), locale: L.lang, source: 'website' };
       var fingerprint = JSON.stringify(payload);
@@ -103,9 +108,9 @@
         message.textContent = L.t('res.live.error') + ' ' + L.t('res.api.' + (['validation','conflict','rate','timeout','network'].indexOf(error.code) >= 0 ? error.code : 'server')); sum.appendChild(message);
         return;
       } finally { sending = false; sum.removeAttribute('aria-busy'); sum.querySelectorAll('button').forEach(function (x) { x.disabled = false; }); }
-    } else if (a === 'send') st.step = 'done';
+    }
     if (a === 'new') { receipt = null; requestKey = ''; requestFingerprint = ''; form.reset(); st.date = st.focus = ''; st.guests = 2; st.month = L.now().date.slice(0, 7); st.step = 'form'; errs = {}; drawCal(); times(); guests(); }
     render(true);
   });
-  L.onLang(function () { if (sending) return; if (live()) document.querySelectorAll('[data-i18n=\"res.demo\"]').forEach(function (n) { n.textContent = L.t('res.live.hint'); }); drawCal(); times(); guests(); Object.keys(errs).forEach(show); if (!$('#res-err').hidden) $('#res-err').textContent = L.t('err.summary'); render(); });
+  L.onLang(function () { if (sending) return; drawCal(); times(); guests(); Object.keys(errs).forEach(show); if (!$('#res-err').hidden) $('#res-err').textContent = L.t('err.summary'); render(); });
 })();

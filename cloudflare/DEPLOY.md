@@ -77,9 +77,9 @@ Health atteso: success:true, schema:lbn-v1, publicBookingEnabled:false. Sessione
 
 Dal gestionale reale, il proprietario inserisce il proprio codice **nel modulo di accesso HTTPS**. Provare creazione di un tavolo fittizio temporaneo, prenotazione manuale fittizia, assegnazione, modifica, arrivo, completamento/cancellazione, refresh e ripristino sessione, logout, sessione scaduta, filtri e calendario su desktop/tablet/mobile. Verificare che due assegnazioni concorrenti conflittuali producano un solo successo e 409 per l'altra. Rimuovere i dati fittizi tramite gli endpoint amministrativi prima dell'attivazione.
 
-Le prenotazioni pubbliche restano disabilitate nel Worker e nel frontend. Per provare l'invio pubblico usare prima un Worker/database **di staging** con soli dati fittizi e origine di test esplicitamente autorizzata, o i test locali inclusi. Non abilitarle sul database commerciale per un semplice collaudo.
+Il frontend invia richieste reali (`demo: false`, `PUBLIC_BOOKING_ENABLED: true`). L'interruttore del servizio è la variabile `PUBLIC_BOOKING_ENABLED` del Worker: finché è `false` il modulo avvisa che le richieste online non sono attive e invita a telefonare. Per provare l'invio pubblico usare prima un Worker/database **di staging** con soli dati fittizi e origine di test esplicitamente autorizzata, o i test locali inclusi. Non abilitarle sul database commerciale per un semplice collaudo.
 
-Dopo collaudi e approvazione del ristorante: confermare tavoli/orari, privacy, conservazione e approvazione manuale; solo allora impostare PUBLIC_BOOKING_ENABLED=true sul Worker e nella configurazione frontend, e rimuovere `demo:true` sul sito. La ricevuta pubblica usa pending fino a conferma del ristorante.
+Dopo collaudi e approvazione del ristorante: confermare tavoli/orari, privacy, conservazione e approvazione manuale; solo allora impostare PUBLIC_BOOKING_ENABLED=true sul Worker. Serve almeno un tavolo attivo nel gestionale, altrimenti nessun orario risulta disponibile. La ricevuta pubblica usa pending fino a conferma del ristorante.
 
 ## 6. Dati personali, esportazione e cancellazione
 

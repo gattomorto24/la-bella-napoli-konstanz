@@ -9,11 +9,11 @@ window.LBN_CONFIG = {
   rememberLanguage: true,          // salva la scelta solo sul dispositivo del visitatore
 
   /* true = proposta dimostrativa: avvisi visibili e nessun invio. */
-  demo: true,
+  demo: false,
 
   // Prima dell’uso autenticato: collegare il custom domain e usare https://api.labella-napoli.eu.
   api: { API_BASE_URL: "https://bella-napoli-api.stranoanto79.workers.dev", MODE: "production", TIMEZONE: "Europe/Berlin",
-    REFRESH_INTERVAL_MS: 15000, TIMEOUT_MS: 12000, PUBLIC_BOOKING_ENABLED: false },
+    REFRESH_INTERVAL_MS: 15000, TIMEOUT_MS: 12000, PUBLIC_BOOKING_ENABLED: true },
 
   contact: {
     name: "La Bella Napoli",

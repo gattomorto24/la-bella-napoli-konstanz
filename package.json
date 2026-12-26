@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node source/build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:browser": "node tests/browser.mjs && node tests/browser-public.mjs && node tests/browser-worker.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/browser-public.mjs && node tests/browser-worker.mjs && node tests/browser-booking.mjs",
     "test:worker": "node --test tests/worker.test.mjs"
   },
   "engines": {
