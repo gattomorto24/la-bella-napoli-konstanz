@@ -1,3 +1,23 @@
+
+// Same-origin staff dashboard. Read only the explicitly listed static assets from the pinned public repository revision.
+const STAFF_ORIGIN = "https://bella-napoli-api.stranoanto79.workers.dev";
+const STAFF_FILES = {"/gestione/":"text/html; charset=utf-8","/gestione/index.html":"text/html; charset=utf-8","/configuration/site.config.js":"text/javascript; charset=utf-8","/services/api.js":"text/javascript; charset=utf-8","/gestione/config/config.js":"text/javascript; charset=utf-8","/gestione/assets/js/app.js":"text/javascript; charset=utf-8","/gestione/assets/js/i18n.js":"text/javascript; charset=utf-8","/gestione/assets/js/domain.js":"text/javascript; charset=utf-8","/gestione/assets/css/app.css":"text/css; charset=utf-8","/assets/icons/favicon.svg":"image/svg+xml","/assets/logos/logo-principale-chiaro.svg":"image/svg+xml","/assets/fonts/hanken-grotesk.woff2":"font/woff2","/assets/fonts/bodoni-moda.woff2":"font/woff2"};
+const STAFF_SOURCE = "https://raw.githubusercontent.com/gattomorto24/la-bella-napoli-konstanz/446b57d6a08a76f7ee13c0e42daf80860e01e521";
+async function staffAsset(request) {
+  const u = new URL(request.url);
+  if (u.origin !== STAFF_ORIGIN || !["GET","HEAD"].includes(request.method)) return null;
+  if (u.pathname === "/gestione") return Response.redirect(STAFF_ORIGIN + "/gestione/", 302);
+  if (!Object.hasOwn(STAFF_FILES,u.pathname)) return null;
+  const path = u.pathname === "/gestione/" ? "/gestione/index.html" : u.pathname;
+  const upstream = await fetch(STAFF_SOURCE + path, { method: request.method, redirect: "error", headers: { "Accept": "*/*" } });
+  if (!upstream.ok) return new Response("Asset unavailable", {status:502});
+  const headers = {"Content-Type":STAFF_FILES[u.pathname],"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'","X-Frame-Options":"DENY"};
+  if (path === "/gestione/assets/js/app.js" && request.method === "GET") {
+    const source = (await upstream.text()).replace('new URL(CONFIG.API_BASE_URL || location.origin).hostname.endsWith(".workers.dev")','new URL(CONFIG.API_BASE_URL || location.origin).origin !== location.origin && new URL(CONFIG.API_BASE_URL || location.origin).hostname.endsWith(".workers.dev")');
+    return new Response(source,{headers});
+  }
+  return new Response(upstream.body,{headers});
+}
 /* Cloudflare Workers + D1. No credentials, real bookings or table fixtures in source. */
 const STATES = [
   "pending",
@@ -267,7 +287,7 @@ function validateTable(d) {
   };
 }
 function origins(env) {
-  return (env.ALLOWED_ORIGINS || "https://labella-napoli.eu")
+  return ((env.ALLOWED_ORIGINS || "https://labella-napoli.eu") + "," + STAFF_ORIGIN)
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
@@ -780,6 +800,8 @@ async function route(request, env) {
 }
 export default {
   async fetch(request, env) {
+    const asset = await staffAsset(request).catch(() => new Response("Asset unavailable", {status:502}));
+    if (asset) return asset;
     const origin = request.headers.get("Origin"),
       allowed = origins(env).includes(origin),
       headers = {
