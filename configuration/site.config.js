@@ -11,6 +11,9 @@ window.LBN_CONFIG = {
   /* true = proposta dimostrativa: avvisi visibili e nessun invio. */
   demo: true,
 
+  api: { API_BASE_URL: "", MODE: "demo", TIMEZONE: "Europe/Berlin",
+    REFRESH_INTERVAL_MS: 15000, TIMEOUT_MS: 12000, PUBLIC_BOOKING_ENABLED: false },
+
   contact: {
     name: "La Bella Napoli",
     street: "Moosweg 15",

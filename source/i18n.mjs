@@ -1,6 +1,18 @@
 // Testi dell'interfaccia: chiave: [tedesco, italiano, inglese]. Ogni riga deve avere tre voci.
 export const LANGS = ['de', 'it', 'en'];
 export const T = {
+'res.live.hint': ['Die Verfügbarkeit wird beim Senden geprüft.', 'La disponibilità viene verificata all’invio.', 'Availability is checked when submitting.'],
+'res.live.send': ['Anfrage senden', 'Invia richiesta', 'Send request'],
+'res.live.title': ['Anfrage empfangen', 'Richiesta ricevuta', 'Request received'],
+'res.live.pending': ['Ihre Anfrage wartet auf Bestätigung.', 'La richiesta è in attesa di conferma.', 'Your request is pending confirmation.'],
+'res.live.confirmed': ['Ihre Reservierung wurde bestätigt.', 'La prenotazione è confermata.', 'Your reservation is confirmed.'],
+'res.live.error': ['Anfrage nicht bestätigt.', 'Richiesta non confermata.', 'Request not confirmed.'],
+'res.api.validation': ['Bitte Eingaben prüfen.', 'Controlla i dati inseriti.', 'Check the entered details.'],
+'res.api.conflict': ['Uhrzeit nicht verfügbar. Bitte ändern.', 'Orario non disponibile. Modifica la richiesta.', 'Time unavailable. Edit your request.'],
+'res.api.rate': ['Zu viele Versuche. Bitte später erneut versuchen.', 'Troppi tentativi. Riprova più tardi.', 'Too many attempts. Try later.'],
+'res.api.timeout': ['Zeitüberschreitung. Erneut versuchen.', 'Tempo scaduto. Riprova.', 'Request timed out. Retry.'],
+'res.api.network': ['Keine Verbindung. Erneut versuchen.', 'Connessione non disponibile. Riprova.', 'No connection. Retry.'],
+'res.api.server': ['Dienst nicht verfügbar. Bitte später erneut versuchen.', 'Servizio non disponibile. Riprova più tardi.', 'Service unavailable. Try later.'],
 'meta.title': ['La Bella Napoli | Neapolitanische Pizzeria in Konstanz-Dettingen', 'La Bella Napoli | Pizzeria napoletana a Konstanz-Dettingen', 'La Bella Napoli | Neapolitan pizzeria in Konstanz-Dettingen'],
 'meta.desc': ['Neapolitanische Pizza, Pizza Fritta, Panuozzi und Pasta in Konstanz-Dettingen am Bodensee. Speisekarte, Öffnungszeiten und Anfahrt: Moosweg 15.', 'Pizza napoletana, pizza fritta, panuozzi e pasta a Konstanz-Dettingen, vicino al Lago di Costanza. Menu, orari e indicazioni: Moosweg 15.', 'Neapolitan pizza, pizza fritta, panuozzi and pasta in Konstanz-Dettingen near Lake Constance. Menu, opening hours and directions: Moosweg 15.'],
 'skip': ['Zum Inhalt springen', 'Vai al contenuto', 'Skip to content'],

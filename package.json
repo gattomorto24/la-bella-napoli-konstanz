@@ -1,0 +1,16 @@
+{
+  "name": "la-bella-napoli-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node source/build.mjs",
+    "test": "node --test tests/domain.test.mjs tests/api.test.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/browser-public.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}

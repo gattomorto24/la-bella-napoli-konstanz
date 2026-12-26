@@ -3,6 +3,8 @@
   var L = window.LBN, R = window.LBN_R, C = window.LBN_CONFIG, $ = L.$, $$ = L.$$, X = C.reservation, e = R.esc;
   if (!X.enabled) { $('#table').hidden = true; return; }
   var form = $('#res-form'), sum = $('#res-sum'), cal = $('#cal'), st = { date: '', guests: 2, month: L.now().date.slice(0, 7), focus: '', step: 'form' }, errs = {};
+  var api = new window.LBN_API.Api(C.api), sending = false, requestKey = '', requestFingerprint = '', receipt = null, availabilityEpoch = 0;
+  var live = function () { return C.api.MODE === 'production' && C.api.PUBLIC_BOOKING_ENABLED && !C.demo; };
   var last = function () { return L.addDays(L.now().date, X.maxDaysAhead); };
   var ok = function (d) { return d <= last() && L.usable(d, X.stepMinutes); };
   function shift(m, n) { var a = m.split('-'), d = new Date(Date.UTC(+a[0], a[1] - 1 + n, 1)); return L.iso(d).slice(0, 7); }
@@ -20,8 +22,21 @@
     cal.innerHTML = '<div class="cal__h"><button type="button" data-m="-1" aria-label="' + e(L.t('res.prevm')) + '"' + (st.month <= now.slice(0, 7) ? ' disabled' : '') + '>' + R.icon('left') + '</button><p id="cal-m" aria-live="polite">' + R.dtf(L.locale(), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(first) + '</p><button type="button" data-m="1" aria-label="' + e(L.t('res.nextm')) + '"' + (st.month >= last().slice(0, 7) ? ' disabled' : '') + '>' + R.icon('right') + '</button></div><table aria-labelledby="cal-l cal-m" aria-describedby="cal-h"><thead><tr>' + wd + '</tr></thead><tbody><tr>' + h + '</tr></tbody></table>';
     if (focus) { var b = $('[data-d="' + focus + '"]', cal); if (b) b.focus(); }
   }
-  function times() {
+  async function times() {
     L.fillTimes($('#r-time'), st.date, X.stepMinutes); var h = st.date && L.open(st.date), n = $('#time-h'); n.hidden = !h; if (h) n.textContent = L.t('res.time.hint', { a: h[0], b: h[1] });
+    var epoch = ++availabilityEpoch;
+    if (!live() || !st.date) return;
+    var sel = $('#r-time'), previous = sel.value; sel.disabled = true;
+    try {
+      var response = await api.availability(st.date, st.guests);
+      if (epoch !== availabilityEpoch) return;
+      if (!Array.isArray(response.slots)) throw new window.LBN_API.ApiError('response');
+      var allowed = response.slots.filter(function (slot) { return slot.available === true; }).map(function (slot) { return slot.time; });
+      Array.from(sel.options).forEach(function (option) { if (option.value && allowed.indexOf(option.value) < 0) option.remove(); });
+      sel.disabled = sel.options.length <= 1; sel.value = allowed.indexOf(previous) >= 0 ? previous : '';
+      n.hidden = false; n.textContent = sel.disabled ? L.t('res.api.conflict') : L.t('res.live.hint');
+    } catch (error) { if (epoch !== availabilityEpoch) return; sel.disabled = true; n.hidden = false; n.textContent = L.t('res.live.error') + ' ' + L.t('res.api.server'); }
+
   }
   function pick(d) { if (!ok(d)) return; st.date = st.focus = d; drawCal(d); times(); clear('date'); }
   cal.addEventListener('click', function (ev) {
@@ -37,7 +52,7 @@
     while (!ok(t) && g++ < 14 && t >= L.now().date && t <= last()) t = L.addDays(t, s);
     if (!ok(t)) return; st.focus = t; st.month = t.slice(0, 7); drawCal(t);
   });
-  $$('[data-g]', form).forEach(function (b) { b.addEventListener('click', function () { st.guests = Math.min(X.maxGuests, Math.max(1, st.guests + +b.getAttribute('data-g'))); guests(); }); });
+  $$('[data-g]', form).forEach(function (b) { b.addEventListener('click', function () { st.guests = Math.min(X.maxGuests, Math.max(1, st.guests + +b.getAttribute('data-g'))); guests(); if (live()) times(); }); });
   function guests() { $('#r-guests').textContent = st.guests; var b = $$('[data-g]', form); b[0].disabled = st.guests <= 1; b[1].disabled = st.guests >= X.maxGuests; }
 
   var val = function (n) { return (form.elements[n] && form.elements[n].value || '').trim(); };
@@ -64,15 +79,33 @@
   }
   function render(focus) {
     form.hidden = st.step !== 'form'; sum.hidden = st.step === 'form';
-    if (st.step === 'sum') sum.innerHTML = '<h3>' + e(L.t('res.sum')) + '</h3>' + rows() + '<p class="hint">' + e(L.t('res.demo')) + '</p><div class="cta"><button class="btn red" type="button" data-r="send">' + e(L.t('res.send')) + '</button><button class="btn line" type="button" data-r="edit">' + e(L.t('res.edit')) + '</button></div>';
-    if (st.step === 'done') sum.innerHTML = '<span class="ok">' + R.icon('check') + '</span><h3>' + e(L.t('res.done.title')) + '</h3><p class="final" role="status">' + e(L.t('res.done')) + '</p>' + rows() + '<div class="cta"><button class="btn line" type="button" data-r="new">' + e(L.t('res.again')) + '</button></div>';
+    if (st.step === 'sum') sum.innerHTML = '<h3>' + e(L.t('res.sum')) + '</h3>' + rows() + '<p class="hint">' + e(L.t(live() ? 'res.live.hint' : 'res.demo')) + '</p><div class="cta"><button class="btn red" type="button" data-r="send">' + e(L.t(live() ? 'res.live.send' : 'res.send')) + '</button><button class="btn line" type="button" data-r="edit">' + e(L.t('res.edit')) + '</button></div>';
+    if (st.step === 'done') sum.innerHTML = '<span class="ok">' + R.icon('check') + '</span><h3>' + e(L.t(receipt ? 'res.live.title' : 'res.done.title')) + '</h3><p class="final" role="status">' + e(L.t(receipt ? (receipt.status === 'confirmed' ? 'res.live.confirmed' : 'res.live.pending') : 'res.done')) + (receipt ? ' · ' + e(receipt.reference) : '') + '</p>' + rows() + '<div class="cta"><button class="btn line" type="button" data-r="new">' + e(L.t('res.again')) + '</button></div>';
     if (focus) { (st.step === 'form' ? $('#r-time') : sum).focus({ preventScroll: true }); $('#res-card').scrollIntoView({ block: 'start', behavior: L.motion ? 'smooth' : 'auto' }); }
   }
-  sum.addEventListener('click', function (ev) {
+  sum.addEventListener('click', async function (ev) {
     var b = ev.target.closest('[data-r]'); if (!b) return; var a = b.getAttribute('data-r');
-    if (a === 'edit') st.step = 'form'; if (a === 'send') st.step = 'done';
-    if (a === 'new') { form.reset(); st.date = st.focus = ''; st.guests = 2; st.month = L.now().date.slice(0, 7); st.step = 'form'; errs = {}; drawCal(); times(); guests(); }
+    if (sending) return;
+    if (a === 'edit') st.step = 'form';
+    if (a === 'send' && live()) {
+      var seatValue = form.querySelector('input[name=seat]:checked');
+      var payload = { customer: { name: val('name'), phone: val('tel'), email: val('email') || null }, date: st.date, time: val('time'), partySize: st.guests, seatingPreference: !seatValue ? 'any' : seatValue.value === 'inside' ? 'indoor' : seatValue.value, notes: val('notes'), locale: L.lang, source: 'website' };
+      var fingerprint = JSON.stringify(payload);
+      if (fingerprint !== requestFingerprint) { requestFingerprint = fingerprint; requestKey = crypto.randomUUID(); }
+      sending = true; sum.setAttribute('aria-busy', 'true'); sum.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+      var oldError = sum.querySelector('[data-api-error]'); if (oldError) oldError.remove();
+      try {
+        var result = await api.createReservation(payload, requestKey);
+        if (!result.reservation || !result.reservation.id || !result.reservation.reference || ['pending', 'confirmed'].indexOf(result.reservation.status) < 0) throw new window.LBN_API.ApiError('response');
+        receipt = result.reservation; st.step = 'done';
+      } catch (error) {
+        var message = document.createElement('p'); message.className = 'err'; message.dataset.apiError = ''; message.setAttribute('role', 'alert');
+        message.textContent = L.t('res.live.error') + ' ' + L.t('res.api.' + (['validation','conflict','rate','timeout','network'].indexOf(error.code) >= 0 ? error.code : 'server')); sum.appendChild(message);
+        return;
+      } finally { sending = false; sum.removeAttribute('aria-busy'); sum.querySelectorAll('button').forEach(function (x) { x.disabled = false; }); }
+    } else if (a === 'send') st.step = 'done';
+    if (a === 'new') { receipt = null; requestKey = ''; requestFingerprint = ''; form.reset(); st.date = st.focus = ''; st.guests = 2; st.month = L.now().date.slice(0, 7); st.step = 'form'; errs = {}; drawCal(); times(); guests(); }
     render(true);
   });
-  L.onLang(function () { drawCal(); times(); guests(); Object.keys(errs).forEach(show); if (!$('#res-err').hidden) $('#res-err').textContent = L.t('err.summary'); render(); });
+  L.onLang(function () { if (sending) return; if (live()) document.querySelectorAll('[data-i18n=\"res.demo\"]').forEach(function (n) { n.textContent = L.t('res.live.hint'); }); drawCal(); times(); guests(); Object.keys(errs).forEach(show); if (!$('#res-err').hidden) $('#res-err').textContent = L.t('err.summary'); render(); });
 })();
