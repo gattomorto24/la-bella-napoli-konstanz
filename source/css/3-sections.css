@@ -59,7 +59,7 @@
 /* piede */
 .ft{background:var(--blue);color:var(--ivory)}.ft__b{display:block;height:80px;background:var(--ivory) var(--tile-l) center top/80px}
 .ft__g{display:grid;grid-template-columns:auto 1fr auto;gap:2.4rem clamp(2rem,6vw,6rem);padding-block:clamp(3rem,5vw,5rem) 2.5rem;align-items:start}
-.ft__l svg{width:clamp(180px,17vw,250px);height:auto}.ft__s{font-family:var(--se);font-style:italic;font-size:clamp(1.6rem,2.6vw,2.5rem);line-height:1.2;max-width:11em;align-self:center}
+.ft__l .brand-mark{width:clamp(160px,17vw,230px);height:auto}.ft__s{font-family:var(--se);font-style:italic;font-size:clamp(1.6rem,2.6vw,2.5rem);line-height:1.2;max-width:11em;align-self:center}
 .ft nav{display:grid;gap:.1rem}.ft nav a{text-decoration:none;min-height:40px;display:flex;align-items:center}.ft a:hover,.ft__x button:hover{text-decoration:underline}
 .ft__c{grid-column:1}.ft__x{grid-column:2/4;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;justify-content:flex-end}.ft__x button{min-height:44px;text-underline-offset:.2em}
 .ft__d{grid-column:1/-1;border-top:1px solid rgba(180,154,101,.5);padding-top:1.4rem;font-size:.9rem;color:#cfc8b8;max-width:none}

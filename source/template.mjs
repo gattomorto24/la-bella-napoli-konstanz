@@ -7,7 +7,7 @@ export const GALLERY = [
   ['antipasto-chef', 'gal.chef', 'food', 'w'], ['vesuv', 'about.naples', 'land', 'w'],
   ['tonno', 'gal.tonno', 'food', 's'], ['prosciutto', 'gal.prosciutto', 'food', 't'], ['pizza-fritta-innen', 'gal.innen', 'food', 't'], ['pollo', 'gal.pollo', 'food', 't'], ['tiramisu', 'gal.tiramisu', 'food', 's'], ['bolognese', 'gal.bolognese', 'food', 's'],
   ['see', 'about.lake', 'land', 'w'], ['pane', 'gal.pane', 'place', 't'], ['pizza-fritta', 'gal.fritta', 'food', 't']];
-export function page({ lang, t, C, M, IMG, CR, R, head, scripts, logo }) {
+export function page({ lang, t, C, M, IMG, CR, R, head, scripts, brand }) {
   const e = R.esc, k = key => `data-i18n="${key}">${e(t[key])}`, ic = R.icon, tel = 'tel:' + C.contact.phone;
   const cap = (id, key) => `<figcaption><span ${k(key)}</span> <small ${k('photo.' + (IMG[id].tipo === 'landschaft' ? 'landscape' : IMG[id].tipo === 'haus' ? 'house' : IMG[id].tipo === 'symbol' ? 'symbol' : 'guest'))}</small></figcaption>`;
   const dish = id => M.dishes.find(d => d.id === id), eur = id => `<span class="pr" data-price="${id}">${R.price(dish(id).price, lang)}</span>`;
@@ -25,7 +25,7 @@ ${head}
 ${C.demo ? `<aside class="demo" data-i18n-label="demo.label" aria-label="${e(t['demo.label'])}"><span ${k('demo.bar')}</span></aside>` : ''}
 <header class="hd" id="hd">
   <div class="hd__in">
-    <a class="logo" href="#top" data-i18n-label="nav.logo" aria-label="${e(t['nav.logo'])}"><span class="lg l">${logo('orizzontale-chiaro')}</span><span class="lg d">${logo('orizzontale-scuro')}</span><span class="sm l">${logo('compatto-chiaro')}</span><span class="sm d">${logo('compatto-scuro')}</span></a>
+    <a class="logo" href="#top" data-i18n-label="nav.logo" aria-label="${e(t['nav.logo'])}">${brand('', true, true)}<span class="brand-name">La Bella Napoli</span></a>
     <nav class="nav" data-i18n-label="nav.label" aria-label="${e(t['nav.label'])}">${nav.map(([h, key]) => `<a href="${h}" ${k(key)}</a>`).join('')}</nav>
     <div class="hd__r">
       <button class="set-b" type="button" id="set-b" aria-haspopup="dialog">${ic('globe')}<span class="vh" ${k('set.open')}</span> <b data-langcode>${lang.toUpperCase()}</b></button>
@@ -56,7 +56,7 @@ ${C.demo ? `<aside class="demo" data-i18n-label="demo.label" aria-label="${e(t['
     <figure class="rv">${R.img(IMG, 'see', '50vw', t['about.lake'], { i18n: 'about.lake' })}<figcaption ${k('about.lake')}</figcaption></figure>
   </div>
   <div class="wrap about__g">
-    <div><p class="kick" ${k('about.kicker')}</p><h2 id="about-h" ${k('about.title')}</h2><span class="seal" aria-hidden="true">${logo('sigillo-scuro')}</span></div>
+    <div><p class="kick" ${k('about.kicker')}</p><h2 id="about-h" ${k('about.title')}</h2><span class="seal" aria-hidden="true">${brand('', true)}</span></div>
     <figure class="about__f rv">${R.img(IMG, 'panuozzo-karte', '(min-width:900px) 38vw, 92vw', t['gal.karte'], { i18n: 'gal.karte' })}</figure>
     <div class="prose"><p class="lead" ${k('about.p1')}</p><p ${k('about.p2')}</p><p class="tiny" ${k('about.landnote')}</p></div>
   </div>
@@ -148,7 +148,7 @@ ${C.terrace.enabled ? `<section class="terr" aria-labelledby="terr-h"><div class
 </main>
 
 <footer class="ft"><i class="ft__b" aria-hidden="true"></i><div class="wrap ft__g">
-  <div class="ft__l">${logo('principale-chiaro')}</div>
+  <div class="ft__l">${brand('La Bella Napoli')}</div>
   <p class="ft__s" ${k('foot.slogan')}</p>
   <nav data-i18n-label="foot.nav" aria-label="${e(t['foot.nav'])}">${nav.map(([h, key]) => `<a href="${h}" ${k(key)}</a>`).join('')}</nav>
   <div class="ft__c">${e(C.contact.street)}, ${C.contact.postalCode} ${e(C.contact.city)}<br><a href="${tel}">${C.contact.phoneDisplay}</a>${C.contact.mobile ? `<br><a class="mob" href="tel:${C.contact.mobile}"><span ${k('con.mobile')}</span> ${C.contact.mobileDisplay}</a>` : ''}${C.contact.email ? `<br><a href="mailto:${e(C.contact.email)}">${e(C.contact.email)}</a>` : ''}</div>

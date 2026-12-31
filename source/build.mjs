@@ -6,7 +6,6 @@ const S = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(S, '
 const pi = process.argv.indexOf('--prod'), PROD = pi > 0, OUT = PROD ? path.resolve(process.argv[pi + 1]) : ROOT;
 const w = {}; w.window = w; vm.createContext(w); w.Intl = Intl; for (const f of ['configuration/site.config.js', 'configuration/menu.js', 'source/js/render.js']) vm.runInContext(rd(f), w);
 const C = w.LBN_CONFIG, M = w.LBN_MENU, R = w.LBN_R, IMG = JSON.parse(rd('source/immagini.json')), CR = JSON.parse(rd('source/crediti.json')), D = Object.fromEntries(LANGS.map(l => [l, dict(l)]));
-const logoN = {}; const logo = v => { let s = rd(`assets/logos/logo-${v}.svg`.replace('logo-sigillo', 'sigillo')); return s.replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true" focusable="false"'); };
 const enc = s => 'data:image/svg+xml,' + encodeURIComponent(s).replace(/'/g, '%27').replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%3A/g, ':').replace(/%2F/g, '/').replace(/%22/g, "'");
 const css = fs.readdirSync(path.join(S, 'css')).sort().map(f => rd('source/css/' + f)).join('\n').replace('/*TILE-LIGHT*/', `url("${enc(maiolica('#102D46', '#B49A65'))}")`).replace('/*TILE-DARK*/', `url("${enc(maiolica('#F5EFE2', '#B49A65'))}")`)
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').replace(/\n+/g, '\n').trim();
@@ -37,13 +36,21 @@ ${o.css}
 <script type="application/ld+json">${ld(l)}</script>
 <script>${BOOT}</script>`; }
 const BOOT = `document.documentElement.className='js'`;
-function html(l, o) { R.base = o.base + 'assets/images/'; R.inline = o.inline || null; return page({ lang: l, t: D[l], C, M, IMG, CR, R, logo, head: head(l, o), scripts: o.scripts }); }
+function html(l, o) {
+  R.base = o.base + 'assets/images/'; R.inline = o.inline || null;
+  const brand = (alt = '', compact = false, eager = false) => {
+    const size = compact ? 180 : 512, file = `assets/images/logo-ristorante-${size}.png`;
+    const src = o.brandInline ? o.brandInline[size] : o.base + file;
+    return `<img class="brand-mark" src="${src}" width="${size}" height="${size}" alt="${R.esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+  };
+  return page({ lang: l, t: D[l], C, M, IMG, CR, R, brand, head: head(l, o), scripts: o.scripts });
+}
 const wr = (f, s) => { f = path.join(OUT, f); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 wr('assets/css/style.css', css); wr('assets/js/app.js', js);
 const linked = b => ({ base: b, scriptSrc: `'self' file: ${sha(BOOT)}`, styleSrc: `'self' 'unsafe-inline' file:`, imgSrc: `'self' data: file:`, fontSrc: `'self' file:`,
-  icon: `<link rel="icon" href="${b}assets/icons/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="${b}assets/icons/favicon-32.png" sizes="32x32">\n<link rel="apple-touch-icon" href="${b}assets/icons/apple-touch-icon.png">`,
+  icon: `<link rel="icon" href="${b}assets/icons/favicon-32.png" type="image/png" sizes="32x32">\n<link rel="apple-touch-icon" href="${b}assets/icons/apple-touch-icon.png">`,
   preload: (PROD ? `<link rel="preload" href="${b}assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>\n` : '') + `<link rel="preload" as="image" imagesrcset="${IMG.disco.sizes.map(s => `${b}assets/images/${s[0]} ${s[1]}w`).join(', ')}" imagesizes="(min-width:900px) min(74vh,50vw), min(86vw,46vh)" fetchpriority="high">`,
-  css: PROD ? `<style>${css.replaceAll('../fonts/', b + 'assets/fonts/')}</style>` : `<link rel="stylesheet" href="${b}assets/css/style.css">`,
+  css: PROD ? `<style>${css.replaceAll('../fonts/', b + 'assets/fonts/')}</style>` : `<link rel="stylesheet" href="${b}assets/css/style.css?v=logo-20261231">`,
   scripts: `<script defer src="${b}configuration/site.config.js"></script>\n<script defer src="${b}configuration/menu.js"></script>\n<script>window.LBN_BASE=${JSON.stringify(b)};window.LBN_URLS=${JSON.stringify(PROD)}</script>\n<script defer src="${b}assets/js/app.js"></script>` });
 if (PROD) {
   for (const dir of ['gestione', 'services']) fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true });
@@ -62,7 +69,7 @@ if (PROD) {
   const map = `window.LBN_INLINE=${JSON.stringify(use)};`, all = map + '\n' + rd('configuration/site.config.js') + '\n' + rd('configuration/menu.js') + '\n' + js;
   // nell'HTML le immagini restano segnaposto (data-img) e vengono assegnate dallo script, così ogni file compare una volta sola
   const safe = all.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
-  const so = { base: '', scriptSrc: `${sha(safe)} ${sha(BOOT)}`, styleSrc: "'unsafe-inline'", imgSrc: 'data:', fontSrc: 'data:', icon: `<link rel="icon" href="${b64('assets/icons/favicon.svg', 'image/svg+xml')}">`, preload: '', css: `<style>${cssI}</style>`, scripts: `<script>${safe}</script>` };
+  const so = { base: '', scriptSrc: `${sha(safe)} ${sha(BOOT)}`, styleSrc: "'unsafe-inline'", imgSrc: 'data:', fontSrc: 'data:', brandInline: { 180: b64('assets/images/logo-ristorante-180.png', 'image/png'), 512: b64('assets/images/logo-ristorante-512.png', 'image/png') }, icon: `<link rel="icon" href="${b64('assets/icons/favicon-32.png', 'image/png')}" type="image/png">`, preload: '', css: `<style>${cssI}</style>`, scripts: `<script>${safe}</script>` };
   for (const [k, v] of Object.entries(IMG)) for (const s of v.sizes) inline[s[0]] = 'data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=#' + k;
   so.inline = inline; let h = html(DL, so).replace(/src="data:image\/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=#([\w-]+)"/g, 'src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-img="$1"').replace(/<meta property="og:image"[^>]*>\n/, '');
   wr('standalone.html', h); console.log('index.html', (fs.statSync(path.join(ROOT, 'index.html')).size / 1024 | 0) + ' KB', 'standalone', (h.length / 1048576).toFixed(1) + ' MB', 'css', (css.length / 1024 | 0), 'js', (js.length / 1024 | 0));

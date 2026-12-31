@@ -46,8 +46,9 @@ h2{font-size:clamp(2.35rem,5vw,4.6rem)}h3{font-size:clamp(1.5rem,2.3vw,2.15rem);
 .hd::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--blue),var(--blue));opacity:0;transition:opacity .35s}
 .hd.moved::before{opacity:.94}.hd.solid{color:var(--char);box-shadow:0 1px 0 rgba(37,35,31,.12)}.hd.solid::before{background:var(--farina);opacity:1}
 .hd__in{position:relative;height:100%;max-width:1480px;margin:auto;padding-inline:var(--g);display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
-.logo{display:block;flex:none}.logo span{display:none}.logo svg{height:44px;width:auto}
-.hd:not(.solid) .lg.l,.hd.solid .lg.d{display:block}
+.logo{display:flex;align-items:center;gap:.65rem;flex:none;text-decoration:none}
+.logo .brand-mark{width:60px;height:60px;object-fit:contain;flex:none}
+.brand-name{font-family:var(--se);font-weight:600;font-size:clamp(1.05rem,1.7vw,1.55rem);line-height:1.05;white-space:nowrap;letter-spacing:-.025em}
 .nav{display:flex;gap:clamp(1rem,2.1vw,2.2rem);margin-left:auto}
 .nav a{position:relative;text-decoration:none;font-weight:500;font-size:1rem;padding:.7rem 0;white-space:nowrap}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:.45rem;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -57,4 +58,5 @@ h2{font-size:clamp(2.35rem,5vw,4.6rem)}h3{font-size:clamp(1.5rem,2.3vw,2.15rem);
 .set-b:hover,.burger:hover{background:rgba(180,154,101,.22)}.burger{display:none}.burger .ico{width:1.7rem;height:1.7rem}
 .hd__cta{min-height:46px;padding-block:.5rem;white-space:nowrap}
 @media(max-width:1080px){.nav,.hd__cta{display:none}.burger{display:inline-flex}}
-@media(max-width:640px){:root{--hd:64px}.logo svg{height:38px}.hd:not(.solid) .lg.l,.hd.solid .lg.d{display:none}.hd:not(.solid) .sm.l,.hd.solid .sm.d{display:block}}
+@media(max-width:640px){:root{--hd:64px}.hd__in{gap:.65rem}.logo{gap:.45rem}.logo .brand-mark{width:50px;height:50px}.brand-name{font-size:clamp(1rem,3.8vw,1.2rem)}}
+@media(max-width:374px){.logo .brand-name{display:none}}
